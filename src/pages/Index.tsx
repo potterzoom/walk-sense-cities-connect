@@ -7,6 +7,10 @@ import { FieldNotes } from "@/components/FieldNotes";
 import { ActivityPanel } from "@/components/ActivityPanel";
 import { CommunityReports } from "@/components/CommunityReports";
 import { NavigationTabs } from "@/components/NavigationTabs";
+import { EmergencyMode } from "@/components/EmergencyMode";
+import { AccessibilityFeatures } from "@/components/AccessibilityFeatures";
+import { PublicTransportIntegration } from "@/components/PublicTransportIntegration";
+import { EcuadorSafetyIndicators } from "@/components/EcuadorSafetyIndicators";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -16,12 +20,26 @@ const Index = () => {
       case "dashboard":
         return (
           <div className="space-y-6">
+            <EmergencyMode />
             <EnvironmentalStatus />
             <SmartRoutes />
           </div>
         );
       case "routes":
-        return <SmartRoutes expanded={true} />;
+        return (
+          <div className="space-y-6">
+            <AccessibilityFeatures />
+            <PublicTransportIntegration />
+            <SmartRoutes expanded={true} />
+          </div>
+        );
+      case "safety":
+        return (
+          <div className="space-y-6">
+            <EmergencyMode />
+            <EcuadorSafetyIndicators />
+          </div>
+        );
       case "notes":
         return <FieldNotes />;
       case "activity":
@@ -31,6 +49,7 @@ const Index = () => {
       default:
         return (
           <div className="space-y-6">
+            <EmergencyMode />
             <EnvironmentalStatus />
             <SmartRoutes />
           </div>

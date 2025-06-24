@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { MapPin, Users, Calendar, BarChart, MessageSquare } from "lucide-react";
+import { MapPin, Users, Calendar, BarChart, MessageSquare, Shield } from "lucide-react";
 
 interface NavigationTabsProps {
   activeTab: string;
@@ -11,8 +11,8 @@ export const NavigationTabs = ({ activeTab, onTabChange }: NavigationTabsProps) 
   const tabs = [
     { id: "dashboard", label: "Inicio", icon: BarChart },
     { id: "routes", label: "Rutas", icon: MapPin },
+    { id: "safety", label: "Seguridad", icon: Shield },
     { id: "notes", label: "Notas", icon: MessageSquare },
-    { id: "activity", label: "Actividad", icon: Calendar },
     { id: "community", label: "Comunidad", icon: Users },
   ];
 
