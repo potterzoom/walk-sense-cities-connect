@@ -109,9 +109,16 @@ export const useRealtimeAlerts = (userId?: string) => {
         const state = presenceChannel.presenceState();
         const users: UserPresence[] = [];
         
+        // Properly extract presence data from the state
         Object.keys(state).forEach(presenceKey => {
-          const presences = state[presenceKey] as UserPresence[];
-          users.push(...presences);
+          const presences = state[presenceKey];
+          if (Array.isArray(presences)) {
+            presences.forEach((presence: any) => {
+              if (presence && typeof presence === 'object' && presence.user_id) {
+                users.push(presence as UserPresence);
+              }
+            });
+          }
         });
         
         setNearbyUsers(users);
