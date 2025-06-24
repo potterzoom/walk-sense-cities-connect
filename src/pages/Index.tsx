@@ -11,6 +11,9 @@ import { EmergencyMode } from "@/components/EmergencyMode";
 import { AccessibilityFeatures } from "@/components/AccessibilityFeatures";
 import { PublicTransportIntegration } from "@/components/PublicTransportIntegration";
 import { EcuadorSafetyIndicators } from "@/components/EcuadorSafetyIndicators";
+import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
+import { RealtimeAlertsPanel } from "@/components/RealtimeAlertsPanel";
+import { GeospatialRoutes } from "@/components/GeospatialRoutes";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -21,6 +24,7 @@ const Index = () => {
         return (
           <div className="space-y-6">
             <EmergencyMode />
+            <RealtimeAlertsPanel />
             <EnvironmentalStatus />
             <SmartRoutes />
           </div>
@@ -28,6 +32,7 @@ const Index = () => {
       case "routes":
         return (
           <div className="space-y-6">
+            <GeospatialRoutes />
             <AccessibilityFeatures />
             <PublicTransportIntegration />
             <SmartRoutes expanded={true} />
@@ -37,6 +42,7 @@ const Index = () => {
         return (
           <div className="space-y-6">
             <EmergencyMode />
+            <RealtimeAlertsPanel />
             <EcuadorSafetyIndicators />
           </div>
         );
@@ -50,6 +56,7 @@ const Index = () => {
         return (
           <div className="space-y-6">
             <EmergencyMode />
+            <RealtimeAlertsPanel />
             <EnvironmentalStatus />
             <SmartRoutes />
           </div>
@@ -66,6 +73,7 @@ const Index = () => {
       </main>
 
       <NavigationTabs activeTab={activeTab} onTabChange={setActiveTab} />
+      <PWAInstallPrompt />
     </div>
   );
 };
