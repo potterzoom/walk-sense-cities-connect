@@ -45,12 +45,185 @@ export type Database = {
         }
         Relationships: []
       }
+      appointments: {
+        Row: {
+          appointment_date: string
+          appointment_type: string | null
+          created_at: string
+          doctor_id: string
+          duration_minutes: number | null
+          id: string
+          meeting_url: string | null
+          notes: string | null
+          patient_id: string
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          appointment_date: string
+          appointment_type?: string | null
+          created_at?: string
+          doctor_id: string
+          duration_minutes?: number | null
+          id?: string
+          meeting_url?: string | null
+          notes?: string | null
+          patient_id: string
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          appointment_date?: string
+          appointment_type?: string | null
+          created_at?: string
+          doctor_id?: string
+          duration_minutes?: number | null
+          id?: string
+          meeting_url?: string | null
+          notes?: string | null
+          patient_id?: string
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medical_records: {
+        Row: {
+          attachments: Json | null
+          created_at: string
+          diagnosis: string
+          doctor_id: string
+          id: string
+          medications: Json | null
+          notes: string | null
+          patient_id: string
+          treatment: string | null
+          updated_at: string
+        }
+        Insert: {
+          attachments?: Json | null
+          created_at?: string
+          diagnosis: string
+          doctor_id: string
+          id?: string
+          medications?: Json | null
+          notes?: string | null
+          patient_id: string
+          treatment?: string | null
+          updated_at?: string
+        }
+        Update: {
+          attachments?: Json | null
+          created_at?: string
+          diagnosis?: string
+          doctor_id?: string
+          id?: string
+          medications?: Json | null
+          notes?: string | null
+          patient_id?: string
+          treatment?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_records_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_records_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medical_reports: {
+        Row: {
+          content: Json
+          created_at: string
+          digital_signature: string | null
+          doctor_id: string
+          id: string
+          patient_id: string
+          pdf_url: string | null
+          record_id: string | null
+          report_type: string
+        }
+        Insert: {
+          content: Json
+          created_at?: string
+          digital_signature?: string | null
+          doctor_id: string
+          id?: string
+          patient_id: string
+          pdf_url?: string | null
+          record_id?: string | null
+          report_type: string
+        }
+        Update: {
+          content?: Json
+          created_at?: string
+          digital_signature?: string | null
+          doctor_id?: string
+          id?: string
+          patient_id?: string
+          pdf_url?: string | null
+          record_id?: string | null
+          report_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_reports_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_reports_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_reports_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "medical_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string | null
           email: string | null
           full_name: string | null
           id: string
+          medical_license: string | null
+          phone: string | null
+          role: string | null
+          specialization: string | null
           updated_at: string | null
         }
         Insert: {
@@ -58,6 +231,10 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id: string
+          medical_license?: string | null
+          phone?: string | null
+          role?: string | null
+          specialization?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -65,6 +242,10 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id?: string
+          medical_license?: string | null
+          phone?: string | null
+          role?: string | null
+          specialization?: string | null
           updated_at?: string | null
         }
         Relationships: []
