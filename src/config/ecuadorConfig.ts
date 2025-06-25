@@ -1,4 +1,3 @@
-
 export const ecuadorConfig = {
   ciudadesPrioritarias: ['Quito', 'Guayaquil', 'Cuenca', 'Ambato', 'Machala', 'Santo Domingo', 'Portoviejo', 'Durán', 'Manta', 'Riobamba'],
   
@@ -96,7 +95,7 @@ export const ecuadorConfig = {
         bache: 2.0,
         lluvia: 25, // mm/h
         temperatura: { min: 22, max: 35 },
-        humedad: 80,
+        humedad: 80, // % de humedad crítica
         inundacion: 50 // mm/h crítico
       },
       problemasPrioritarios: ['inundaciones', 'calor', 'humedad'],
