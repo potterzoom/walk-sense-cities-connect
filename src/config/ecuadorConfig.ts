@@ -1,5 +1,4 @@
 
-
 export const ecuadorConfig = {
   ciudadesPrioritarias: ['Quito', 'Guayaquil', 'Cuenca', 'Ambato', 'Machala', 'Santo Domingo', 'Portoviejo', 'Durán', 'Manta', 'Riobamba'],
   

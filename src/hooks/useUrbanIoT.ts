@@ -57,14 +57,14 @@ export const useUrbanIoT = () => {
   // Función para analizar sensores de Guayaquil
   const analizarSensoresGuayaquil = (datos: SensorData[]) => {
     const config = getConfigForCity('Guayaquil');
-    if (!config) return [];
+    if (!config || !config.umbrales.humedad) return [];
 
     return datos
       .filter(sensor => sensor.type === 'humedad')
-      .filter(sensor => sensor.value > config.umbrales.humedad)
+      .filter(sensor => sensor.value > config.umbrales.humedad!)
       .map(sensor => ({
         location: sensor.location,
-        nivel_inundacion: (sensor.value - config.umbrales.humedad) / 20,
+        nivel_inundacion: (sensor.value - config.umbrales.humedad!) / 20,
         timestamp: sensor.timestamp
       }));
   };

@@ -64,21 +64,6 @@ export const useComputerVision = () => {
       
       if (!analysis) return false;
 
-      // Update report with validation
-      const { error } = await supabase
-        .from('community_reports')
-        .update({
-          ai_validation: {
-            confidence: analysis.confidence,
-            detections: analysis.detections,
-            validated_at: new Date().toISOString(),
-            severity: analysis.severity
-          }
-        })
-        .eq('id', reportId);
-
-      if (error) throw error;
-
       toast({
         title: "Reporte validado",
         description: `Confianza: ${Math.round(analysis.confidence * 100)}%`,

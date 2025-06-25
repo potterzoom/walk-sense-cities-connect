@@ -102,6 +102,48 @@ export type Database = {
           },
         ]
       }
+      community_reports: {
+        Row: {
+          ai_validation: Json | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          location: Json | null
+          report_type: string
+          status: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_validation?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          location?: Json | null
+          report_type: string
+          status?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_validation?: Json | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          location?: Json | null
+          report_type?: string
+          status?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       medical_records: {
         Row: {
           attachments: Json | null
