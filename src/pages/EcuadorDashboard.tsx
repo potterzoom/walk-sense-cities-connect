@@ -188,7 +188,7 @@ const EcuadorDashboard = () => {
                 </h4>
                 <div className="space-y-2 text-sm text-green-800">
                   <div>📍 <strong>Quito:</strong> Umbral baches: 2.5 (ajustado por altitud 2850m)</div>
-                  <div>🌊 <strong>Guayaquil:</strong> Monitor humedad: >80% (alerta inundaciones)</div>
+                  <div>🌊 <strong>Guayaquil:</strong> Monitor humedad: &gt;80% (alerta inundaciones)</div>
                   <div>🏛️ <strong>Cuenca:</strong> Protección patrimonio histórico</div>
                 </div>
               </Card>
