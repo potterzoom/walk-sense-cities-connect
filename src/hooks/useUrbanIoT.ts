@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { ecuadorConfig, getConfigForCity } from '@/config/ecuadorConfig';
@@ -56,15 +55,17 @@ export const useUrbanIoT = () => {
 
   // Función para analizar sensores de Guayaquil
   const analizarSensoresGuayaquil = (datos: SensorData[]) => {
-    const config = getConfigForCity('Guayaquil');
+    const config = ecuadorConfig.configuracionEspecifica.Guayaquil;
     if (!config || !config.umbrales.humedad) return [];
+
+    const umbralHumedad = config.umbrales.humedad;
 
     return datos
       .filter(sensor => sensor.type === 'humedad')
-      .filter(sensor => sensor.value > config.umbrales.humedad!)
+      .filter(sensor => sensor.value > umbralHumedad)
       .map(sensor => ({
         location: sensor.location,
-        nivel_inundacion: (sensor.value - config.umbrales.humedad!) / 20,
+        nivel_inundacion: (sensor.value - umbralHumedad) / 20,
         timestamp: sensor.timestamp
       }));
   };
