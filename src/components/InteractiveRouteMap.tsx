@@ -3,7 +3,8 @@ import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Navigation, MapPin, Clock, AlertTriangle, Route, Zap } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Navigation, MapPin, Clock, AlertTriangle, Route, Zap, Phone, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface RouteExample {
@@ -22,6 +23,7 @@ export const InteractiveRouteMap = () => {
   const [isNavigating, setIsNavigating] = useState(false);
   const [navigationTime, setNavigationTime] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -88,14 +90,21 @@ export const InteractiveRouteMap = () => {
     "¡Has llegado a tu destino!"
   ];
 
+  const liveAlerts = [
+    "🚧 Construcción detectada en 2 cuadras",
+    "🚦 Semáforo en verde en 15 segundos",
+    "👥 Zona concurrida detectada",
+    "🌧️ Posible lluvia en 10 minutos",
+    "📍 Parada de bus cercana disponible"
+  ];
+
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (isNavigating) {
       interval = setInterval(() => {
         setNavigationTime(prev => prev + 1);
         
-        // Cambiar paso cada 2 minutos (simulación)
-        if (navigationTime > 0 && navigationTime % 120 === 0) {
+        if (navigationTime > 0 && navigationTime % 30 === 0) {
           setCurrentStep(prev => Math.min(prev + 1, navigationSteps.length - 1));
         }
       }, 1000);
@@ -105,6 +114,7 @@ export const InteractiveRouteMap = () => {
 
   const startNavigation = (route: RouteExample) => {
     setSelectedRoute(route);
+    setIsModalOpen(true);
     setIsNavigating(true);
     setNavigationTime(0);
     setCurrentStep(0);
@@ -114,7 +124,6 @@ export const InteractiveRouteMap = () => {
       description: `Ruta hacia ${route.end}`,
     });
 
-    // Simular llegada después del tiempo estimado
     const estimatedMinutes = parseInt(route.duration);
     setTimeout(() => {
       if (isNavigating) {
@@ -125,7 +134,7 @@ export const InteractiveRouteMap = () => {
           description: `Has llegado a ${route.end}`,
         });
       }
-    }, estimatedMinutes * 60 * 1000); // Convertir a ms
+    }, estimatedMinutes * 1000);
   };
 
   const stopNavigation = () => {
@@ -133,6 +142,7 @@ export const InteractiveRouteMap = () => {
     setNavigationTime(0);
     setCurrentStep(0);
     setSelectedRoute(null);
+    setIsModalOpen(false);
     
     toast({
       title: "Navegación detenida",
@@ -168,75 +178,6 @@ export const InteractiveRouteMap = () => {
         <h2 className="text-lg font-semibold text-gray-900">Rutas Interactivas</h2>
       </div>
 
-      {/* Mapa Interactivo */}
-      <Card className="p-4 bg-white/60 backdrop-blur-sm border-0 shadow-sm">
-        <div ref={mapRef} className="w-full h-64 bg-gradient-to-br from-blue-100 to-emerald-100 rounded-lg relative overflow-hidden">
-          {/* Simulación de mapa */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            {isNavigating ? (
-              <div className="text-center space-y-2">
-                <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center animate-pulse">
-                  <Navigation className="w-8 h-8 text-white" />
-                </div>
-                <p className="text-sm font-medium text-gray-800">Navegando...</p>
-                <p className="text-xs text-gray-600">{formatTime(navigationTime)}</p>
-              </div>
-            ) : (
-              <div className="text-center">
-                <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-600">Selecciona una ruta para ver el mapa</p>
-              </div>
-            )}
-          </div>
-          
-          {/* Marcadores simulados */}
-          {selectedRoute && (
-            <>
-              <div className="absolute top-4 left-4 w-3 h-3 bg-emerald-500 rounded-full"></div>
-              <div className="absolute bottom-4 right-4 w-3 h-3 bg-red-500 rounded-full"></div>
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <div className="w-1 h-16 bg-blue-500 opacity-60 transform rotate-45"></div>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Información de navegación activa */}
-        {isNavigating && selectedRoute && (
-          <div className="mt-4 p-3 bg-emerald-50 rounded-lg">
-            <div className="flex items-center justify-between mb-2">
-              <h4 className="font-medium text-emerald-900">Navegando: {selectedRoute.name}</h4>
-              <Button size="sm" variant="outline" onClick={stopNavigation}>
-                Cancelar
-              </Button>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-emerald-600" />
-                <span className="text-sm text-emerald-800">
-                  Tiempo: {formatTime(navigationTime)} / {selectedRoute.duration}
-                </span>
-              </div>
-              
-              <div className="bg-white rounded p-2">
-                <div className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
-                  <span className="text-sm font-medium">{navigationSteps[currentStep]}</span>
-                </div>
-              </div>
-              
-              {/* Alertas en tiempo real */}
-              <div className="flex items-center space-x-2 text-orange-600">
-                <AlertTriangle className="w-4 h-4" />
-                <span className="text-xs">Cruce peatonal en 50m - Luz verde en 30s</span>
-              </div>
-            </div>
-          </div>
-        )}
-      </Card>
-
-      {/* Rutas de Ejemplo */}
       <div className="space-y-3">
         <h3 className="font-medium text-gray-900">Rutas Populares</h3>
         {exampleRoutes.map((route) => (
@@ -275,7 +216,7 @@ export const InteractiveRouteMap = () => {
               
               <Button 
                 onClick={() => startNavigation(route)}
-                disabled={isNavigating}
+                disabled={isNavigating && selectedRoute?.id !== route.id}
                 className="ml-4 bg-emerald-600 hover:bg-emerald-700"
               >
                 <Navigation className="w-4 h-4 mr-1" />
@@ -285,6 +226,136 @@ export const InteractiveRouteMap = () => {
           </Card>
         ))}
       </div>
+
+      {/* Modal de Navegación */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <div className="flex items-center justify-between">
+              <DialogTitle className="flex items-center space-x-2">
+                <Navigation className="w-5 h-5 text-emerald-600" />
+                <span>Navegación Activa</span>
+              </DialogTitle>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={stopNavigation}
+                className="text-red-600 hover:text-red-700"
+              >
+                <X className="w-4 h-4 mr-1" />
+                Finalizar
+              </Button>
+            </div>
+          </DialogHeader>
+
+          {selectedRoute && (
+            <div className="space-y-4">
+              {/* Información de la ruta */}
+              <Card className="p-4 bg-emerald-50">
+                <h3 className="font-semibold text-emerald-900 mb-2">{selectedRoute.name}</h3>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-gray-600">Desde: <span className="font-medium">{selectedRoute.start}</span></p>
+                    <p className="text-gray-600">Hasta: <span className="font-medium">{selectedRoute.end}</span></p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600">Distancia: <span className="font-medium">{selectedRoute.distance}</span></p>
+                    <p className="text-gray-600">Tiempo estimado: <span className="font-medium">{selectedRoute.duration}</span></p>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Mapa interactivo */}
+              <Card className="p-4">
+                <div ref={mapRef} className="w-full h-64 bg-gradient-to-br from-blue-100 to-emerald-100 rounded-lg relative overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    {isNavigating ? (
+                      <div className="text-center space-y-2">
+                        <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center animate-pulse">
+                          <Navigation className="w-8 h-8 text-white" />
+                        </div>
+                        <p className="text-sm font-medium text-gray-800">Navegando...</p>
+                        <p className="text-xs text-gray-600">{formatTime(navigationTime)}</p>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                        <p className="text-sm text-gray-600">Mapa de navegación</p>
+                      </div>
+                    )}
+                  </div>
+                  
+                  {/* Marcadores simulados */}
+                  {selectedRoute && (
+                    <>
+                      <div className="absolute top-4 left-4 w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                      <div className="absolute bottom-4 right-4 w-3 h-3 bg-red-500 rounded-full"></div>
+                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <div className="w-1 h-16 bg-blue-500 opacity-60 transform rotate-45"></div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </Card>
+
+              {/* Tiempo y paso actual */}
+              {isNavigating && (
+                <Card className="p-4 bg-blue-50">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-medium text-blue-900">Estado de navegación</h4>
+                    <div className="flex items-center space-x-2 text-blue-800">
+                      <Clock className="w-4 h-4" />
+                      <span className="font-mono text-lg">{formatTime(navigationTime)}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-white rounded p-3 mb-3">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium">{navigationSteps[currentStep]}</span>
+                    </div>
+                  </div>
+
+                  <div className="text-xs text-blue-700">
+                    Paso {currentStep + 1} de {navigationSteps.length}
+                  </div>
+                </Card>
+              )}
+
+              {/* Alertas en vivo */}
+              <Card className="p-4">
+                <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                  <AlertTriangle className="w-4 h-4 mr-2 text-orange-600" />
+                  Alertas en vivo
+                </h4>
+                <div className="space-y-2">
+                  {liveAlerts.slice(0, 3).map((alert, index) => (
+                    <div key={index} className="flex items-center space-x-2 text-sm p-2 bg-orange-50 rounded">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>{alert}</span>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Botón de emergencia */}
+              <Button
+                variant="destructive"
+                className="w-full flex items-center justify-center space-x-2"
+                onClick={() => {
+                  toast({
+                    title: "🚨 Llamada de emergencia",
+                    description: "Contactando servicios de emergencia...",
+                  });
+                }}
+              >
+                <Phone className="w-4 h-4" />
+                <span>Llamada de Emergencia</span>
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
