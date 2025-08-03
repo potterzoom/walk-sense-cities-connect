@@ -14,6 +14,8 @@ import { EcuadorSafetyIndicators } from "@/components/EcuadorSafetyIndicators";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { RealtimeAlertsPanel } from "@/components/RealtimeAlertsPanel";
 import { GeospatialRoutes } from "@/components/GeospatialRoutes";
+import { UserProfile } from "@/components/UserProfile";
+import { InteractiveRouteMap } from "@/components/InteractiveRouteMap";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -32,6 +34,7 @@ const Index = () => {
       case "routes":
         return (
           <div className="space-y-6">
+            <InteractiveRouteMap />
             <GeospatialRoutes />
             <AccessibilityFeatures />
             <PublicTransportIntegration />
@@ -52,6 +55,8 @@ const Index = () => {
         return <ActivityPanel />;
       case "community":
         return <CommunityReports />;
+      case "profile":
+        return <UserProfile />;
       default:
         return (
           <div className="space-y-6">
