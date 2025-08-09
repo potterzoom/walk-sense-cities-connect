@@ -1,12 +1,12 @@
 
 import { useState } from "react";
-import { DashboardHeader } from "@/components/DashboardHeader";
+import { Sidebar } from "@/components/Sidebar";
+import { TopBar } from "@/components/TopBar";
 import { EnvironmentalStatus } from "@/components/EnvironmentalStatus";
 import { SmartRoutes } from "@/components/SmartRoutes";
 import { FieldNotes } from "@/components/FieldNotes";
 import { ActivityPanel } from "@/components/ActivityPanel";
 import { CommunityReports } from "@/components/CommunityReports";
-import { NavigationTabs } from "@/components/NavigationTabs";
 import { EmergencyMode } from "@/components/EmergencyMode";
 import { AccessibilityFeatures } from "@/components/AccessibilityFeatures";
 import { PublicTransportIntegration } from "@/components/PublicTransportIntegration";
@@ -16,6 +16,7 @@ import { RealtimeAlertsPanel } from "@/components/RealtimeAlertsPanel";
 import { GeospatialRoutes } from "@/components/GeospatialRoutes";
 import { UserProfile } from "@/components/UserProfile";
 import { InteractiveRouteMap } from "@/components/InteractiveRouteMap";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -70,14 +71,21 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-teal-50">
-      <DashboardHeader />
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-teal-50 flex">
+      {/* Sidebar */}
+      <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
       
-      <main className="container mx-auto px-4 pb-20 pt-6">
-        {renderContent()}
-      </main>
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col">
+        <TopBar />
+        
+        <main className="flex-1 px-6 py-6">
+          {renderContent()}
+        </main>
+        
+        <Footer />
+      </div>
 
-      <NavigationTabs activeTab={activeTab} onTabChange={setActiveTab} />
       <PWAInstallPrompt />
     </div>
   );
