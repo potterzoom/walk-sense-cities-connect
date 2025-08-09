@@ -1,18 +1,49 @@
 
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Clock, Users, Star } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { MapPin, Clock, Users, Star, Navigation, X } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { InteractiveMap } from "./InteractiveMap";
+
+interface SmartRoute {
+  id: number;
+  name: string;
+  type: string;
+  duration: string;
+  distance: string;
+  difficulty: string;
+  rating: number;
+  participants: number;
+  airQuality: string;
+  shade: string;
+  safety: string;
+  description: string;
+  startCoords: [number, number];
+  endCoords: [number, number];
+  startLocation: string;
+  endLocation: string;
+}
 
 interface SmartRoutesProps {
   expanded?: boolean;
 }
 
 export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
-  const routes = [
+  const [selectedRoute, setSelectedRoute] = useState<SmartRoute | null>(null);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [navigationTime, setNavigationTime] = useState(0);
+  const [currentPosition, setCurrentPosition] = useState<[number, number] | undefined>();
+  const { toast } = useToast();
+
+  // Rutas nacionales de Ecuador
+  const routes: SmartRoute[] = [
     {
       id: 1,
-      name: "Ruta del Malecón Verde",
+      name: "Ruta del Malecón Verde - Guayaquil",
       type: "Ecológica",
       duration: "45 min",
       distance: "3.2 km",
@@ -22,12 +53,15 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       airQuality: "Excelente",
       shade: "Alta",
       safety: "Muy Segura",
-      image: "/placeholder.svg",
-      description: "Disfruta del aire fresco del río con vistas panorámicas y espacios verdes."
+      description: "Disfruta del aire fresco del río Guayas con vistas panorámicas y espacios verdes.",
+      startCoords: [-2.1969, -79.8890],
+      endCoords: [-2.1950, -79.8870],
+      startLocation: "Malecón 2000",
+      endLocation: "Cerro Santa Ana"
     },
     {
       id: 2,
-      name: "Centro Histórico Cultural",
+      name: "Centro Histórico Cultural - Quito",
       type: "Cultural",
       duration: "60 min",
       distance: "2.8 km",
@@ -37,12 +71,15 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       airQuality: "Buena",
       shade: "Media",
       safety: "Segura",
-      image: "/placeholder.svg",
-      description: "Explora la historia de Guayaquil con puntos de realidad aumentada."
+      description: "Explora la historia de Quito colonial con puntos de realidad aumentada.",
+      startCoords: [-0.2201, -78.5123],
+      endCoords: [-0.2150, -78.5050],
+      startLocation: "Plaza de la Independencia",
+      endLocation: "La Ronda"
     },
     {
       id: 3,
-      name: "Parques y Wellness",
+      name: "Parques y Wellness - Cuenca",
       type: "Salud",
       duration: "30 min",
       distance: "2.1 km",
@@ -52,17 +89,96 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       airQuality: "Excelente",
       shade: "Muy Alta",
       safety: "Muy Segura",
-      image: "/placeholder.svg",
-      description: "Circuito de bienestar conectando los principales parques urbanos."
+      description: "Circuito de bienestar conectando los principales parques de la ciudad patrimonio.",
+      startCoords: [-2.9001, -79.0059],
+      endCoords: [-2.8950, -79.0020],
+      startLocation: "Parque Calderón",
+      endLocation: "Barranco del Río Tomebamba"
+    },
+    {
+      id: 4,
+      name: "Ruta Volcánica - Baños",
+      type: "Aventura",
+      duration: "90 min",
+      distance: "4.5 km",
+      difficulty: "Difícil",
+      rating: 4.7,
+      participants: 156,
+      airQuality: "Excelente",
+      shade: "Baja",
+      safety: "Segura",
+      description: "Caminata con vistas espectaculares del volcán Tungurahua y aguas termales.",
+      startCoords: [-1.3928, -78.4269],
+      endCoords: [-1.3800, -78.4150],
+      startLocation: "Centro de Baños",
+      endLocation: "Mirador del Volcán"
     }
   ];
 
   const displayedRoutes = expanded ? routes : routes.slice(0, 2);
 
+  const startNavigation = (route: SmartRoute) => {
+    setSelectedRoute(route);
+    setIsModalOpen(true);
+    setIsNavigating(true);
+    setNavigationTime(0);
+    setCurrentPosition(route.startCoords);
+    
+    toast({
+      title: "🗺️ Navegación iniciada",
+      description: `Ruta ${route.name}`,
+    });
+
+    // Simular progreso de navegación
+    const interval = setInterval(() => {
+      setNavigationTime(prev => {
+        const newTime = prev + 1;
+        const totalMinutes = parseInt(route.duration);
+        const progress = newTime / (totalMinutes * 60);
+        
+        if (progress <= 1) {
+          const lat = route.startCoords[0] + (route.endCoords[0] - route.startCoords[0]) * progress;
+          const lng = route.startCoords[1] + (route.endCoords[1] - route.startCoords[1]) * progress;
+          setCurrentPosition([lat, lng]);
+        }
+        
+        if (progress >= 1) {
+          clearInterval(interval);
+          toast({
+            title: "🎯 ¡Destino alcanzado!",
+            description: `Has completado la ruta ${route.name}`,
+          });
+          setIsNavigating(false);
+        }
+        
+        return newTime;
+      });
+    }, 1000);
+  };
+
+  const stopNavigation = () => {
+    setIsNavigating(false);
+    setNavigationTime(0);
+    setSelectedRoute(null);
+    setIsModalOpen(false);
+    setCurrentPosition(undefined);
+    
+    toast({
+      title: "Navegación detenida",
+      description: "Has cancelado la ruta activa",
+    });
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900">Rutas Inteligentes</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Rutas Inteligentes Nacionales</h2>
         {!expanded && (
           <Button variant="ghost" size="sm" className="text-emerald-600">
             Ver todas
@@ -107,7 +223,13 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
                   <span className="text-sm font-medium text-gray-700">{route.rating}</span>
                   <span className="text-xs text-gray-500">({route.participants} caminantes)</span>
                 </div>
-                <Button size="sm" className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700">
+                <Button 
+                  size="sm" 
+                  className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700"
+                  onClick={() => startNavigation(route)}
+                  disabled={isNavigating && selectedRoute?.id !== route.id}
+                >
+                  <Navigation className="w-4 h-4 mr-1" />
                   Iniciar Ruta
                 </Button>
               </div>
@@ -127,6 +249,98 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
           </Card>
         ))}
       </div>
+
+      {/* Modal de Navegación con Mapa Real */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <div className="flex items-center justify-between">
+              <DialogTitle className="flex items-center space-x-2">
+                <Navigation className="w-5 h-5 text-emerald-600" />
+                <span>Navegación - {selectedRoute?.name}</span>
+              </DialogTitle>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={stopNavigation}
+                className="text-red-600 hover:text-red-700"
+              >
+                <X className="w-4 h-4 mr-1" />
+                Finalizar
+              </Button>
+            </div>
+          </DialogHeader>
+
+          {selectedRoute && (
+            <div className="space-y-4">
+              {/* Información de la ruta */}
+              <Card className="p-4 bg-emerald-50">
+                <h3 className="font-semibold text-emerald-900 mb-2">{selectedRoute.name}</h3>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-gray-600">Desde: <span className="font-medium">{selectedRoute.startLocation}</span></p>
+                    <p className="text-gray-600">Hasta: <span className="font-medium">{selectedRoute.endLocation}</span></p>
+                  </div>
+                  <div>
+                    <p className="text-gray-600">Distancia: <span className="font-medium">{selectedRoute.distance}</span></p>
+                    <p className="text-gray-600">Tiempo estimado: <span className="font-medium">{selectedRoute.duration}</span></p>
+                  </div>
+                </div>
+                {isNavigating && (
+                  <div className="mt-3 pt-3 border-t border-emerald-200">
+                    <div className="flex items-center space-x-2 text-emerald-800">
+                      <Clock className="w-4 h-4" />
+                      <span className="font-mono text-lg">{formatTime(navigationTime)}</span>
+                      <span className="text-sm">navegando...</span>
+                    </div>
+                  </div>
+                )}
+              </Card>
+
+              {/* Mapa Interactivo Nacional */}
+              <Card className="p-4">
+                <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Mapa Nacional - Ecuador
+                </h4>
+                <InteractiveMap
+                  startCoords={selectedRoute.startCoords}
+                  endCoords={selectedRoute.endCoords}
+                  routeName={selectedRoute.name}
+                  isNavigating={isNavigating}
+                  currentPosition={currentPosition}
+                />
+              </Card>
+
+              {/* Información adicional */}
+              <div className="grid grid-cols-2 gap-4">
+                <Card className="p-3 bg-blue-50">
+                  <h4 className="font-medium text-blue-900 mb-2">Estado de la Ruta</h4>
+                  <div className="space-y-1 text-sm text-blue-800">
+                    <div>Calidad del aire: {selectedRoute.airQuality}</div>
+                    <div>Nivel de sombra: {selectedRoute.shade}</div>
+                    <div>Seguridad: {selectedRoute.safety}</div>
+                  </div>
+                </Card>
+                
+                <Card className="p-3 bg-green-50">
+                  <h4 className="font-medium text-green-900 mb-2">Comunidad</h4>
+                  <div className="space-y-1 text-sm text-green-800">
+                    <div className="flex items-center">
+                      <Star className="w-3 h-3 mr-1 text-yellow-500" />
+                      {selectedRoute.rating} estrellas
+                    </div>
+                    <div className="flex items-center">
+                      <Users className="w-3 h-3 mr-1" />
+                      {selectedRoute.participants} usuarios
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

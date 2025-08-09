@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Navigation, MapPin, Clock, AlertTriangle, Route, Zap, Phone, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { InteractiveMap } from "./InteractiveMap";
 
 interface RouteExample {
   id: string;
@@ -16,6 +16,8 @@ interface RouteExample {
   distance: string;
   difficulty: "easy" | "medium" | "hard";
   safetyScore: number;
+  startCoords: [number, number];
+  endCoords: [number, number];
 }
 
 export const InteractiveRouteMap = () => {
@@ -24,7 +26,7 @@ export const InteractiveRouteMap = () => {
   const [navigationTime, setNavigationTime] = useState(0);
   const [currentStep, setCurrentStep] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const mapRef = useRef<HTMLDivElement>(null);
+  const [currentPosition, setCurrentPosition] = useState<[number, number] | undefined>();
   const { toast } = useToast();
 
   const exampleRoutes: RouteExample[] = [
@@ -36,7 +38,9 @@ export const InteractiveRouteMap = () => {
       duration: "25 min",
       distance: "2.1 km",
       difficulty: "easy",
-      safetyScore: 95
+      safetyScore: 95,
+      startCoords: [-2.1969, -79.8890],
+      endCoords: [-2.1950, -79.8870]
     },
     {
       id: "route2", 
@@ -46,7 +50,9 @@ export const InteractiveRouteMap = () => {
       duration: "18 min",
       distance: "1.4 km", 
       difficulty: "easy",
-      safetyScore: 88
+      safetyScore: 88,
+      startCoords: [-2.2035, -79.8840],
+      endCoords: [-2.2010, -79.8820]
     },
     {
       id: "route3",
@@ -56,7 +62,9 @@ export const InteractiveRouteMap = () => {
       duration: "35 min",
       distance: "2.8 km",
       difficulty: "medium",
-      safetyScore: 82
+      safetyScore: 82,
+      startCoords: [-2.1961, -79.8882],
+      endCoords: [-2.1930, -79.8850]
     },
     {
       id: "route4",
@@ -66,7 +74,9 @@ export const InteractiveRouteMap = () => {
       duration: "45 min",
       distance: "3.5 km",
       difficulty: "medium", 
-      safetyScore: 75
+      safetyScore: 75,
+      startCoords: [-2.1500, -79.8900],
+      endCoords: [-2.1800, -79.9200]
     },
     {
       id: "route5",
@@ -76,17 +86,18 @@ export const InteractiveRouteMap = () => {
       duration: "52 min",
       distance: "4.2 km",
       difficulty: "hard",
-      safetyScore: 70
+      safetyScore: 70,
+      startCoords: [-2.1450, -79.9656],
+      endCoords: [-2.1908, -79.8822]
     }
   ];
 
   const navigationSteps = [
     "Iniciando navegación GPS...",
-    "Caminando por Av. 9 de Octubre",
-    "Girar a la derecha en Malecón Simón Bolívar", 
-    "Continuar recto 200m",
-    "Atravesar Plaza de Armas",
-    "Subir escalinatas del Cerro Santa Ana",
+    "Caminando por ruta principal",
+    "Girar según indicaciones", 
+    "Continuar recto",
+    "Aproximándose al destino",
     "¡Has llegado a tu destino!"
   ];
 
@@ -100,17 +111,23 @@ export const InteractiveRouteMap = () => {
 
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    if (isNavigating) {
+    if (isNavigating && selectedRoute) {
       interval = setInterval(() => {
         setNavigationTime(prev => prev + 1);
         
-        if (navigationTime > 0 && navigationTime % 30 === 0) {
+        if (navigationTime > 0 && navigationTime % 15 === 0) {
           setCurrentStep(prev => Math.min(prev + 1, navigationSteps.length - 1));
+          
+          // Simular movimiento en la ruta
+          const progress = (navigationTime / (parseInt(selectedRoute.duration) * 60));
+          const lat = selectedRoute.startCoords[0] + (selectedRoute.endCoords[0] - selectedRoute.startCoords[0]) * progress;
+          const lng = selectedRoute.startCoords[1] + (selectedRoute.endCoords[1] - selectedRoute.startCoords[1]) * progress;
+          setCurrentPosition([lat, lng]);
         }
       }, 1000);
     }
     return () => clearInterval(interval);
-  }, [isNavigating, navigationTime]);
+  }, [isNavigating, navigationTime, selectedRoute]);
 
   const startNavigation = (route: RouteExample) => {
     setSelectedRoute(route);
@@ -118,23 +135,12 @@ export const InteractiveRouteMap = () => {
     setIsNavigating(true);
     setNavigationTime(0);
     setCurrentStep(0);
+    setCurrentPosition(route.startCoords);
     
     toast({
       title: "🗺️ Navegación iniciada",
       description: `Ruta hacia ${route.end}`,
     });
-
-    const estimatedMinutes = parseInt(route.duration);
-    setTimeout(() => {
-      if (isNavigating) {
-        setIsNavigating(false);
-        setCurrentStep(navigationSteps.length - 1);
-        toast({
-          title: "🎯 ¡Destino alcanzado!",
-          description: `Has llegado a ${route.end}`,
-        });
-      }
-    }, estimatedMinutes * 1000);
   };
 
   const stopNavigation = () => {
@@ -143,6 +149,7 @@ export const InteractiveRouteMap = () => {
     setCurrentStep(0);
     setSelectedRoute(null);
     setIsModalOpen(false);
+    setCurrentPosition(undefined);
     
     toast({
       title: "Navegación detenida",
@@ -227,14 +234,14 @@ export const InteractiveRouteMap = () => {
         ))}
       </div>
 
-      {/* Modal de Navegación */}
+      {/* Modal de Navegación con Mapa Real */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <DialogTitle className="flex items-center space-x-2">
                 <Navigation className="w-5 h-5 text-emerald-600" />
-                <span>Navegación Activa</span>
+                <span>Navegación Activa - {selectedRoute?.name}</span>
               </DialogTitle>
               <Button 
                 variant="ghost" 
@@ -265,40 +272,22 @@ export const InteractiveRouteMap = () => {
                 </div>
               </Card>
 
-              {/* Mapa interactivo */}
+              {/* Mapa Interactivo Real */}
               <Card className="p-4">
-                <div ref={mapRef} className="w-full h-64 bg-gradient-to-br from-blue-100 to-emerald-100 rounded-lg relative overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    {isNavigating ? (
-                      <div className="text-center space-y-2">
-                        <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center animate-pulse">
-                          <Navigation className="w-8 h-8 text-white" />
-                        </div>
-                        <p className="text-sm font-medium text-gray-800">Navegando...</p>
-                        <p className="text-xs text-gray-600">{formatTime(navigationTime)}</p>
-                      </div>
-                    ) : (
-                      <div className="text-center">
-                        <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                        <p className="text-sm text-gray-600">Mapa de navegación</p>
-                      </div>
-                    )}
-                  </div>
-                  
-                  {/* Marcadores simulados */}
-                  {selectedRoute && (
-                    <>
-                      <div className="absolute top-4 left-4 w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
-                      <div className="absolute bottom-4 right-4 w-3 h-3 bg-red-500 rounded-full"></div>
-                      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <div className="w-1 h-16 bg-blue-500 opacity-60 transform rotate-45"></div>
-                      </div>
-                    </>
-                  )}
-                </div>
+                <h4 className="font-medium text-gray-900 mb-3 flex items-center">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Mapa de Navegación
+                </h4>
+                <InteractiveMap
+                  startCoords={selectedRoute.startCoords}
+                  endCoords={selectedRoute.endCoords}
+                  routeName={selectedRoute.name}
+                  isNavigating={isNavigating}
+                  currentPosition={currentPosition}
+                />
               </Card>
 
-              {/* Tiempo y paso actual */}
+              {/* Estado de navegación y tiempo */}
               {isNavigating && (
                 <Card className="p-4 bg-blue-50">
                   <div className="flex items-center justify-between mb-3">
@@ -326,12 +315,12 @@ export const InteractiveRouteMap = () => {
               <Card className="p-4">
                 <h4 className="font-medium text-gray-900 mb-3 flex items-center">
                   <AlertTriangle className="w-4 h-4 mr-2 text-orange-600" />
-                  Alertas en vivo
+                  Alertas en tiempo real
                 </h4>
                 <div className="space-y-2">
                   {liveAlerts.slice(0, 3).map((alert, index) => (
                     <div key={index} className="flex items-center space-x-2 text-sm p-2 bg-orange-50 rounded">
-                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
                       <span>{alert}</span>
                     </div>
                   ))}
