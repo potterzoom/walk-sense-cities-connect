@@ -71,21 +71,24 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-teal-50 flex">
-      {/* Sidebar */}
-      <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
-      
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        <TopBar />
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-blue-50 to-teal-50">
+      <div className="flex min-h-screen">
+        {/* Sidebar */}
+        <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
         
-        <main className="flex-1 px-6 py-6">
-          {renderContent()}
-        </main>
-        
-        <Footer />
+        {/* Main Content */}
+        <div className="flex-1 flex flex-col">
+          <TopBar />
+          
+          <main className="flex-1 px-6 py-6">
+            {renderContent()}
+          </main>
+        </div>
       </div>
 
+      {/* Footer que ocupa todo el ancho */}
+      <Footer />
+      
       <PWAInstallPrompt />
     </div>
   );
