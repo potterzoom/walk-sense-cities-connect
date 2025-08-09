@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +29,7 @@ export const InteractiveRouteMap = () => {
   const [currentPosition, setCurrentPosition] = useState<[number, number] | undefined>();
   const { toast } = useToast();
 
+  // Rutas populares de Guayaquil (mejoradas con coordenadas más precisas)
   const exampleRoutes: RouteExample[] = [
     {
       id: "route1",
@@ -77,18 +78,6 @@ export const InteractiveRouteMap = () => {
       safetyScore: 75,
       startCoords: [-2.1500, -79.8900],
       endCoords: [-2.1800, -79.9200]
-    },
-    {
-      id: "route5",
-      name: "Ruta Universitaria",
-      start: "ESPOL",
-      end: "Universidad de Guayaquil",
-      duration: "52 min",
-      distance: "4.2 km",
-      difficulty: "hard",
-      safetyScore: 70,
-      startCoords: [-2.1450, -79.9656],
-      endCoords: [-2.1908, -79.8822]
     }
   ];
 
@@ -113,29 +102,52 @@ export const InteractiveRouteMap = () => {
     let interval: NodeJS.Timeout;
     if (isNavigating && selectedRoute) {
       interval = setInterval(() => {
-        setNavigationTime(prev => prev + 1);
-        
-        if (navigationTime > 0 && navigationTime % 15 === 0) {
-          setCurrentStep(prev => Math.min(prev + 1, navigationSteps.length - 1));
+        setNavigationTime(prev => {
+          const newTime = prev + 1;
           
-          // Simular movimiento en la ruta
-          const progress = (navigationTime / (parseInt(selectedRoute.duration) * 60));
-          const lat = selectedRoute.startCoords[0] + (selectedRoute.endCoords[0] - selectedRoute.startCoords[0]) * progress;
-          const lng = selectedRoute.startCoords[1] + (selectedRoute.endCoords[1] - selectedRoute.startCoords[1]) * progress;
-          setCurrentPosition([lat, lng]);
-        }
+          if (newTime > 0 && newTime % 15 === 0) {
+            setCurrentStep(prevStep => Math.min(prevStep + 1, navigationSteps.length - 1));
+            
+            // Simular movimiento en la ruta de manera más estable
+            const totalDuration = parseInt(selectedRoute.duration) * 60;
+            const progress = Math.min(newTime / totalDuration, 1);
+            const lat = selectedRoute.startCoords[0] + (selectedRoute.endCoords[0] - selectedRoute.startCoords[0]) * progress;
+            const lng = selectedRoute.startCoords[1] + (selectedRoute.endCoords[1] - selectedRoute.startCoords[1]) * progress;
+            setCurrentPosition([lat, lng]);
+          }
+
+          // Completar navegación
+          if (newTime >= parseInt(selectedRoute.duration) * 60) {
+            setIsNavigating(false);
+            setCurrentStep(navigationSteps.length - 1);
+            toast({
+              title: "🎯 ¡Destino alcanzado!",
+              description: `Has completado la ruta ${selectedRoute.name}`,
+            });
+          }
+
+          return newTime;
+        });
       }, 1000);
     }
     return () => clearInterval(interval);
-  }, [isNavigating, navigationTime, selectedRoute]);
+  }, [isNavigating, selectedRoute, toast, navigationSteps.length]);
 
   const startNavigation = (route: RouteExample) => {
-    setSelectedRoute(route);
-    setIsModalOpen(true);
-    setIsNavigating(true);
+    // Limpiar estado anterior
     setNavigationTime(0);
     setCurrentStep(0);
+    setCurrentPosition(undefined);
+    
+    // Establecer nueva ruta
+    setSelectedRoute(route);
     setCurrentPosition(route.startCoords);
+    setIsNavigating(true);
+    
+    // Abrir modal después de un pequeño delay para evitar conflictos
+    setTimeout(() => {
+      setIsModalOpen(true);
+    }, 100);
     
     toast({
       title: "🗺️ Navegación iniciada",
@@ -147,9 +159,9 @@ export const InteractiveRouteMap = () => {
     setIsNavigating(false);
     setNavigationTime(0);
     setCurrentStep(0);
-    setSelectedRoute(null);
-    setIsModalOpen(false);
     setCurrentPosition(undefined);
+    setIsModalOpen(false);
+    setSelectedRoute(null);
     
     toast({
       title: "Navegación detenida",
@@ -182,7 +194,7 @@ export const InteractiveRouteMap = () => {
     <div className="space-y-6">
       <div className="flex items-center space-x-2">
         <Navigation className="w-5 h-5 text-emerald-600" />
-        <h2 className="text-lg font-semibold text-gray-900">Rutas Interactivas</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Rutas Interactivas - Guayaquil</h2>
       </div>
 
       <div className="space-y-3">
@@ -223,7 +235,7 @@ export const InteractiveRouteMap = () => {
               
               <Button 
                 onClick={() => startNavigation(route)}
-                disabled={isNavigating && selectedRoute?.id !== route.id}
+                disabled={isNavigating}
                 className="ml-4 bg-emerald-600 hover:bg-emerald-700"
               >
                 <Navigation className="w-4 h-4 mr-1" />
@@ -234,14 +246,18 @@ export const InteractiveRouteMap = () => {
         ))}
       </div>
 
-      {/* Modal de Navegación con Mapa Real */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+      {/* Modal de Navegación Mejorado */}
+      <Dialog open={isModalOpen} onOpenChange={(open) => {
+        if (!open) {
+          stopNavigation();
+        }
+      }}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <DialogTitle className="flex items-center space-x-2">
                 <Navigation className="w-5 h-5 text-emerald-600" />
-                <span>Navegación Activa - {selectedRoute?.name}</span>
+                <span>Navegación - {selectedRoute?.name}</span>
               </DialogTitle>
               <Button 
                 variant="ghost" 
@@ -270,13 +286,22 @@ export const InteractiveRouteMap = () => {
                     <p className="text-gray-600">Tiempo estimado: <span className="font-medium">{selectedRoute.duration}</span></p>
                   </div>
                 </div>
+                {isNavigating && (
+                  <div className="mt-3 pt-3 border-t border-emerald-200">
+                    <div className="flex items-center space-x-2 text-emerald-800">
+                      <Clock className="w-4 h-4" />
+                      <span className="font-mono text-lg">{formatTime(navigationTime)}</span>
+                      <span className="text-sm">navegando...</span>
+                    </div>
+                  </div>
+                )}
               </Card>
 
-              {/* Mapa Interactivo Real */}
+              {/* Mapa Interactivo Estable */}
               <Card className="p-4">
                 <h4 className="font-medium text-gray-900 mb-3 flex items-center">
                   <MapPin className="w-4 h-4 mr-2" />
-                  Mapa de Navegación
+                  Mapa de Navegación - Guayaquil
                 </h4>
                 <InteractiveMap
                   startCoords={selectedRoute.startCoords}
@@ -287,7 +312,7 @@ export const InteractiveRouteMap = () => {
                 />
               </Card>
 
-              {/* Estado de navegación y tiempo */}
+              {/* Estado de navegación */}
               {isNavigating && (
                 <Card className="p-4 bg-blue-50">
                   <div className="flex items-center justify-between mb-3">

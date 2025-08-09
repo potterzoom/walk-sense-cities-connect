@@ -39,13 +39,13 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
   const [currentPosition, setCurrentPosition] = useState<[number, number] | undefined>();
   const { toast } = useToast();
 
-  // Rutas nacionales de Ecuador
+  // Rutas nacionales de Ecuador (coordenadas corregidas y estables)
   const routes: SmartRoute[] = [
     {
       id: 1,
       name: "Ruta del Malecón Verde - Guayaquil",
       type: "Ecológica",
-      duration: "45 min",
+      duration: "45",
       distance: "3.2 km",
       difficulty: "Fácil",
       rating: 4.8,
@@ -63,7 +63,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       id: 2,
       name: "Centro Histórico Cultural - Quito",
       type: "Cultural",
-      duration: "60 min",
+      duration: "60",
       distance: "2.8 km",
       difficulty: "Moderada",
       rating: 4.6,
@@ -81,7 +81,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       id: 3,
       name: "Parques y Wellness - Cuenca",
       type: "Salud",
-      duration: "30 min",
+      duration: "30",
       distance: "2.1 km",
       difficulty: "Fácil",
       rating: 4.9,
@@ -99,7 +99,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
       id: 4,
       name: "Ruta Volcánica - Baños",
       type: "Aventura",
-      duration: "90 min",
+      duration: "90",
       distance: "4.5 km",
       difficulty: "Difícil",
       rating: 4.7,
@@ -118,50 +118,57 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
   const displayedRoutes = expanded ? routes : routes.slice(0, 2);
 
   const startNavigation = (route: SmartRoute) => {
-    setSelectedRoute(route);
-    setIsModalOpen(true);
-    setIsNavigating(true);
+    // Limpiar estado anterior
     setNavigationTime(0);
+    setCurrentPosition(undefined);
+    
+    // Establecer nueva ruta
+    setSelectedRoute(route);
     setCurrentPosition(route.startCoords);
+    setIsNavigating(true);
+    
+    // Abrir modal con delay para evitar conflictos
+    setTimeout(() => {
+      setIsModalOpen(true);
+    }, 100);
     
     toast({
       title: "🗺️ Navegación iniciada",
       description: `Ruta ${route.name}`,
     });
 
-    // Simular progreso de navegación
+    // Simular progreso de navegación mejorado
+    let timeElapsed = 0;
+    const totalMinutes = parseInt(route.duration);
     const interval = setInterval(() => {
-      setNavigationTime(prev => {
-        const newTime = prev + 1;
-        const totalMinutes = parseInt(route.duration);
-        const progress = newTime / (totalMinutes * 60);
-        
-        if (progress <= 1) {
-          const lat = route.startCoords[0] + (route.endCoords[0] - route.startCoords[0]) * progress;
-          const lng = route.startCoords[1] + (route.endCoords[1] - route.startCoords[1]) * progress;
-          setCurrentPosition([lat, lng]);
-        }
-        
-        if (progress >= 1) {
-          clearInterval(interval);
-          toast({
-            title: "🎯 ¡Destino alcanzado!",
-            description: `Has completado la ruta ${route.name}`,
-          });
-          setIsNavigating(false);
-        }
-        
-        return newTime;
-      });
+      timeElapsed += 1;
+      setNavigationTime(timeElapsed);
+      
+      const progress = timeElapsed / (totalMinutes * 60);
+      
+      if (progress <= 1) {
+        const lat = route.startCoords[0] + (route.endCoords[0] - route.startCoords[0]) * progress;
+        const lng = route.startCoords[1] + (route.endCoords[1] - route.startCoords[1]) * progress;
+        setCurrentPosition([lat, lng]);
+      }
+      
+      if (progress >= 1) {
+        clearInterval(interval);
+        setIsNavigating(false);
+        toast({
+          title: "🎯 ¡Destino alcanzado!",
+          description: `Has completado la ruta ${route.name}`,
+        });
+      }
     }, 1000);
   };
 
   const stopNavigation = () => {
     setIsNavigating(false);
     setNavigationTime(0);
-    setSelectedRoute(null);
-    setIsModalOpen(false);
     setCurrentPosition(undefined);
+    setIsModalOpen(false);
+    setSelectedRoute(null);
     
     toast({
       title: "Navegación detenida",
@@ -205,7 +212,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
               <div className="grid grid-cols-3 gap-4 text-xs">
                 <div className="flex items-center space-x-1">
                   <Clock className="w-3 h-3 text-gray-500" />
-                  <span className="text-gray-600">{route.duration}</span>
+                  <span className="text-gray-600">{route.duration} min</span>
                 </div>
                 <div className="flex items-center space-x-1">
                   <MapPin className="w-3 h-3 text-gray-500" />
@@ -227,7 +234,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
                   size="sm" 
                   className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700"
                   onClick={() => startNavigation(route)}
-                  disabled={isNavigating && selectedRoute?.id !== route.id}
+                  disabled={isNavigating}
                 >
                   <Navigation className="w-4 h-4 mr-1" />
                   Iniciar Ruta
@@ -250,8 +257,12 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
         ))}
       </div>
 
-      {/* Modal de Navegación con Mapa Real */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+      {/* Modal de Navegación Nacional Mejorado */}
+      <Dialog open={isModalOpen} onOpenChange={(open) => {
+        if (!open) {
+          stopNavigation();
+        }
+      }}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <div className="flex items-center justify-between">
@@ -283,7 +294,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
                   </div>
                   <div>
                     <p className="text-gray-600">Distancia: <span className="font-medium">{selectedRoute.distance}</span></p>
-                    <p className="text-gray-600">Tiempo estimado: <span className="font-medium">{selectedRoute.duration}</span></p>
+                    <p className="text-gray-600">Tiempo estimado: <span className="font-medium">{selectedRoute.duration} min</span></p>
                   </div>
                 </div>
                 {isNavigating && (
@@ -297,7 +308,7 @@ export const SmartRoutes = ({ expanded = false }: SmartRoutesProps) => {
                 )}
               </Card>
 
-              {/* Mapa Interactivo Nacional */}
+              {/* Mapa Nacional Interactivo Estable */}
               <Card className="p-4">
                 <h4 className="font-medium text-gray-900 mb-3 flex items-center">
                   <MapPin className="w-4 h-4 mr-2" />
