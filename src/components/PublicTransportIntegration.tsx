@@ -7,91 +7,277 @@ import { Bus, Train, MapPin, Clock, Navigation } from "lucide-react";
 
 export const PublicTransportIntegration = () => {
   const [selectedTransportType, setSelectedTransportType] = useState<string | null>(null);
+  const [selectedCity, setSelectedCity] = useState<string>('guayaquil');
 
-  const transportOptions = [
-    {
-      id: 'metrovia',
-      name: 'Metrovía',
-      icon: Train,
-      color: 'bg-blue-500',
-      routes: ['L1', 'L2', 'L3'],
+  const transportSystems = {
+    guayaquil: {
+      name: 'Guayaquil',
+      systems: [
+        {
+          id: 'metrovia',
+          name: 'Metrovía',
+          icon: Train,
+          color: 'bg-blue-500',
+          routes: ['Troncal 1', 'Troncal 2', 'Troncal 3', 'Troncal 4'],
+          description: 'Sistema BRT de Guayaquil'
+        },
+        {
+          id: 'aerovia',
+          name: 'Aerovía',
+          icon: Train,
+          color: 'bg-green-500',
+          routes: ['Línea Única'],
+          description: 'Teleférico urbano'
+        },
+        {
+          id: 'bus_urbano',
+          name: 'Buses Urbanos',
+          icon: Bus,
+          color: 'bg-orange-500',
+          routes: ['Línea 1', 'Línea 2', 'Línea 15', 'Línea 23'],
+          description: 'Transporte urbano convencional'
+        }
+      ],
+      stops: [
+        {
+          name: "Terminal Río Daule",
+          type: "Metrovía Troncal 1",
+          distance: "200m",
+          walkTime: "3 min",
+          lines: ["Troncal 1"],
+          accessibility: true,
+        },
+        {
+          name: "Estación Universidad Católica",
+          type: "Metrovía Troncal 2", 
+          distance: "450m",
+          walkTime: "6 min",
+          lines: ["Troncal 2"],
+          accessibility: true,
+        },
+        {
+          name: "Terminal Terrestre",
+          type: "Metrovía Troncal 1",
+          distance: "800m",
+          walkTime: "10 min",
+          lines: ["Troncal 1", "Troncal 4"],
+          accessibility: true,
+        },
+        {
+          name: "Estación Durán",
+          type: "Aerovía",
+          distance: "1.2km",
+          walkTime: "15 min",
+          lines: ["Línea Única"],
+          accessibility: true,
+        }
+      ]
     },
-    {
-      id: 'bus',
-      name: 'Buses Urbanos',
-      icon: Bus,
-      color: 'bg-emerald-500',
-      routes: ['15', '23', '45', '67'],
+    quito: {
+      name: 'Quito',
+      systems: [
+        {
+          id: 'metro_quito',
+          name: 'Metro de Quito',
+          icon: Train,
+          color: 'bg-red-500',
+          routes: ['Línea 1'],
+          description: 'Metro subterráneo de Quito'
+        },
+        {
+          id: 'ecovia',
+          name: 'Ecovía',
+          icon: Bus,
+          color: 'bg-green-600',
+          routes: ['Río Coca - Playón de la Marín'],
+          description: 'Sistema BRT Norte-Sur'
+        },
+        {
+          id: 'trole',
+          name: 'Trolebús',
+          icon: Bus,
+          color: 'bg-blue-600',
+          routes: ['Carcelén - Quitumbe'],
+          description: 'Sistema de trolebús'
+        },
+        {
+          id: 'metrobus',
+          name: 'Metrobús-Q',
+          icon: Bus,
+          color: 'bg-purple-500',
+          routes: ['Ofelia - Carcelén'],
+          description: 'Sistema BRT Centro-Norte'
+        }
+      ],
+      stops: [
+        {
+          name: "Estación La Magdalena",
+          type: "Metro Línea 1",
+          distance: "300m",
+          walkTime: "4 min", 
+          lines: ["Línea 1"],
+          accessibility: true,
+        },
+        {
+          name: "Estación San Francisco",
+          type: "Metro Línea 1",
+          distance: "150m",
+          walkTime: "2 min",
+          lines: ["Línea 1"],
+          accessibility: true,
+        },
+        {
+          name: "Terminal Quitumbe",
+          type: "Trolebús",
+          distance: "600m",
+          walkTime: "8 min",
+          lines: ["Carcelén - Quitumbe"],
+          accessibility: true,
+        },
+        {
+          name: "Río Coca",
+          type: "Ecovía",
+          distance: "400m",
+          walkTime: "5 min",
+          lines: ["Río Coca - Playón"],
+          accessibility: false,
+        }
+      ]
     },
-    {
-      id: 'taxi',
-      name: 'Paradas de Taxi',
-      icon: MapPin,
-      color: 'bg-yellow-500',
-      routes: ['Malecón', 'Centro', 'Urdesa'],
-    },
-  ];
+    cuenca: {
+      name: 'Cuenca',
+      systems: [
+        {
+          id: 'tranvia_cuenca',
+          name: 'Tranvía Cuenca',
+          icon: Train,
+          color: 'bg-teal-500',
+          routes: ['Línea 1'],
+          description: 'Sistema de tranvía moderno'
+        },
+        {
+          id: 'bus_cuenca',
+          name: 'Buses SIT',
+          icon: Bus,
+          color: 'bg-indigo-500',
+          routes: ['Línea 12', 'Línea 27', 'Línea 100'],
+          description: 'Sistema Integrado de Transporte'
+        }
+      ],
+      stops: [
+        {
+          name: "Estación Feria Libre",
+          type: "Tranvía Línea 1",
+          distance: "250m",
+          walkTime: "3 min",
+          lines: ["Línea 1"],
+          accessibility: true,
+        },
+        {
+          name: "Estación Parque de la Madre",
+          type: "Tranvía Línea 1",
+          distance: "180m",
+          walkTime: "2 min",
+          lines: ["Línea 1"],
+          accessibility: true,
+        },
+        {
+          name: "Terminal Terrestre",
+          type: "Bus SIT",
+          distance: "500m",
+          walkTime: "7 min",
+          lines: ["Línea 12", "Línea 27"],
+          accessibility: false,
+        },
+        {
+          name: "Estación Centro Histórico",
+          type: "Tranvía Línea 1",
+          distance: "120m",
+          walkTime: "1 min",
+          lines: ["Línea 1"],
+          accessibility: true,
+        }
+      ]
+    }
+  };
 
-  const nearbyStops = [
-    {
-      name: "Estación Malecón 2000",
-      type: "Metrovía L1",
-      distance: "150m",
-      walkTime: "2 min",
-      lines: ["L1"],
-      accessibility: true,
-    },
-    {
-      name: "Parada Nueve de Octubre",
-      type: "Bus Urbano",
-      distance: "300m", 
-      walkTime: "4 min",
-      lines: ["15", "23", "45"],
-      accessibility: false,
-    },
-    {
-      name: "Terminal Terrestre",
-      type: "Metrovía L2",
-      distance: "800m",
-      walkTime: "10 min", 
-      lines: ["L2"],
-      accessibility: true,
-    },
-  ];
+  const currentSystem = transportSystems[selectedCity as keyof typeof transportSystems];
 
   return (
     <div className="space-y-4">
       <div className="flex items-center space-x-2">
         <Bus className="w-5 h-5 text-emerald-600" />
-        <h2 className="text-lg font-semibold text-gray-900">Transporte Público</h2>
+        <h2 className="text-lg font-semibold text-gray-900">Transporte Público Ecuador</h2>
       </div>
+
+      {/* City Selector */}
+      <Card className="p-4 bg-white/60 backdrop-blur-sm border-0 shadow-sm">
+        <h3 className="font-medium text-gray-900 mb-3">Selecciona tu ciudad</h3>
+        <div className="grid grid-cols-3 gap-2">
+          {Object.entries(transportSystems).map(([key, city]) => (
+            <Button
+              key={key}
+              variant={selectedCity === key ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setSelectedCity(key);
+                setSelectedTransportType(null);
+              }}
+              className="text-xs"
+            >
+              {city.name}
+            </Button>
+          ))}
+        </div>
+      </Card>
 
       {/* Transport Type Selector */}
       <Card className="p-4 bg-white/60 backdrop-blur-sm border-0 shadow-sm">
-        <h3 className="font-medium text-gray-900 mb-3">Tipos de Transporte</h3>
-        <div className="grid grid-cols-3 gap-2">
-          {transportOptions.map((transport) => (
-            <Button
-              key={transport.id}
-              variant={selectedTransportType === transport.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedTransportType(
-                selectedTransportType === transport.id ? null : transport.id
+        <h3 className="font-medium text-gray-900 mb-3">Sistemas de Transporte - {currentSystem.name}</h3>
+        <div className="space-y-2">
+          {currentSystem.systems.map((transport) => (
+            <div key={transport.id} className="border rounded-lg p-3">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center space-x-2">
+                  <transport.icon className="w-5 h-5" />
+                  <div>
+                    <span className="font-medium text-sm">{transport.name}</span>
+                    <p className="text-xs text-gray-600">{transport.description}</p>
+                  </div>
+                </div>
+                <Button
+                  variant={selectedTransportType === transport.id ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedTransportType(
+                    selectedTransportType === transport.id ? null : transport.id
+                  )}
+                  className="text-xs"
+                >
+                  {selectedTransportType === transport.id ? "Ocultar" : "Ver rutas"}
+                </Button>
+              </div>
+              
+              {selectedTransportType === transport.id && (
+                <div className="mt-3 pt-3 border-t">
+                  <div className="flex flex-wrap gap-1">
+                    {transport.routes.map((route, i) => (
+                      <Badge key={i} variant="secondary" className="text-xs">
+                        {route}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
               )}
-              className="flex flex-col items-center space-y-1 h-auto py-3"
-            >
-              <transport.icon className="w-5 h-5" />
-              <span className="text-xs">{transport.name}</span>
-            </Button>
+            </div>
           ))}
         </div>
       </Card>
 
       {/* Nearby Stops */}
       <Card className="p-4 bg-white/60 backdrop-blur-sm border-0 shadow-sm">
-        <h3 className="font-medium text-gray-900 mb-3">Paradas Cercanas</h3>
+        <h3 className="font-medium text-gray-900 mb-3">Paradas Cercanas - {currentSystem.name}</h3>
         <div className="space-y-3">
-          {nearbyStops.map((stop, index) => (
+          {currentSystem.stops.map((stop, index) => (
             <div key={index} className="border rounded-lg p-3 bg-white/50">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
@@ -141,7 +327,7 @@ export const PublicTransportIntegration = () => {
         <div className="grid grid-cols-2 gap-2">
           <Button variant="outline" size="sm" className="text-xs">
             <Train className="w-4 h-4 mr-1" />
-            Horarios Metrovía
+            Horarios {selectedCity === 'quito' ? 'Metro' : selectedCity === 'cuenca' ? 'Tranvía' : 'Metrovía'}
           </Button>
           <Button variant="outline" size="sm" className="text-xs">
             <Bus className="w-4 h-4 mr-1" />
