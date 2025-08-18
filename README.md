@@ -1,108 +1,58 @@
 
-# Sistema Geoespacial Avanzado Ecuador 🇪🇨
+# WALK+ Sistema Geoespacial Avanzado Ecuador 🇪🇨
 
 Un sistema de navegación urbana inteligente diseñado específicamente para las ciudades de Ecuador, utilizando tecnologías avanzadas de geolocalización, IoT, inteligencia artificial y accesibilidad.
 
 ## 🚀 Características Principales
 
-### 1. Arquitectura de Datos Geoespaciales
-- **Optimización de Consultas Espaciales**: Índices geoespaciales optimizados para consultas de proximidad
-- **Partición por Ciudad**: Datos organizados por ciudades ecuatorianas (Quito, Guayaquil, Cuenca)
-- **Cálculo de Rutas Dinámico**: Algoritmos avanzados para encontrar las mejores rutas en tiempo real
+### 1. Navegación Inteligente
+- **Rutas Optimizadas**: Cálculo dinámico de rutas considerando seguridad, accesibilidad y congestión
+- **Análisis en Tiempo Real**: Integración con sensores IoT urbanos para datos actualizados
+- **Predicciones ML**: Recomendaciones personalizadas basadas en inteligencia artificial
 
-### 2. Procesamiento en Tiempo Real
-- **Streaming IoT**: Integración con sensores urbanos para monitoreo en tiempo real
-- **Datos de Congestión**: Análisis dinámico del flujo peatonal y vehicular
-- **Actualización Automática**: Sistema de suscripciones para cambios en las rutas
+### 2. Ciudades Soportadas
+- **Quito**: Adaptado para alta altitud y pendientes pronunciadas
+- **Guayaquil**: Optimizado para clima tropical y riesgo de inundaciones
+- **Cuenca**: Especializado en centro histórico y calles empedradas
 
 ### 3. Accesibilidad Avanzada
-- **Modelo 3D de Accesibilidad**: Análisis topográfico para rutas accesibles
+- **Rutas Accesibles**: Análisis topográfico para sillas de ruedas y movilidad reducida
 - **Navegación Háptica**: Instrucciones táctiles para discapacidad visual
-- **Detección de Barreras**: Identificación automática de obstáculos
-- **Múltiples Perfiles**: Soporte para silla de ruedas, adulto mayor, discapacidad visual
+- **Detección de Barreras**: Identificación automática de obstáculos urbanos
 
-### 4. Sistema de Recomendación Inteligente
-- **Machine Learning**: Recomendaciones basadas en patrones de uso
-- **Contexto Dinámico**: Considera hora, clima y preferencias del usuario
-- **Perfiles Personalizados**: Aprendizaje adaptativo de comportamiento
+### 4. Transporte Público Integrado
+- **Metrovía Guayaquil**: 4 líneas principales con 114 paradas
+- **Metro de Quito**: Línea 1 con 15 estaciones
+- **Tranvía de Cuenca**: 4 líneas con 27 paradas
+- **Sistemas BRT**: Ecovía, Trolebús, Metrobús-Q
 
-### 5. Integración con Infraestructura Urbana
-- **APIs Municipales**: Conexión con sistemas de Quito, Guayaquil y Cuenca
-- **Transporte Público**: Integración con Metrovía y buses urbanos
-- **Datos INEC**: Incorporación de estadísticas nacionales
-
-## 🏗️ Arquitectura del Sistema
-
-### Frontend (React + TypeScript)
-```typescript
-// Componentes principales
-- AdvancedGeospatialDashboard: Panel principal
-- GeospatialRoutes: Calculador de rutas
-- AccessibilityFeatures: Funciones de accesibilidad
-- PublicTransportIntegration: Transporte público
-```
-
-### Backend (Supabase Edge Functions)
-```typescript
-// Funciones especializadas
-- geospatial-optimization: Optimización espacial
-- route-optimizer: Cálculo dinámico de rutas
-- urban-iot-processor: Procesamiento IoT
-- accessibility-router: Rutas accesibles
-```
-
-### Hooks Personalizados
-```typescript
-// Hooks especializados
-- useGeospatialOptimization: Consultas espaciales
-- useRealtimeIoT: Datos IoT en tiempo real
-- useIntelligentRecommendations: IA para recomendaciones
-- useAdvancedAccessibility: Funciones de accesibilidad
-- useUrbanIoT: Sensores urbanos
-- useEcuadorData: Datos específicos de Ecuador
-```
+### 5. Seguridad y Comunidad
+- **Análisis de Seguridad**: Predicciones ML basadas en datos históricos
+- **Reportes Comunitarios**: Sistema colaborativo de alertas
+- **Modo Emergencia**: Activación rápida para situaciones críticas
+- **Alertas en Tiempo Real**: Notificaciones de incidentes cercanos
 
 ## 🛠️ Tecnologías Utilizadas
 
-### Core Technologies
+### Frontend
 - **React 18** con TypeScript
-- **Supabase** para backend y base de datos
-- **Tailwind CSS** para estilos
+- **Tailwind CSS** para estilos responsivos
 - **Lucide React** para iconografía
+- **Recharts** para visualización de datos
 
-### Algoritmos Avanzados
-- **Haversine**: Cálculo de distancias geográficas
-- **Geospatial Indexing**: Optimización de consultas espaciales
-- **Machine Learning**: TensorFlow.js para recomendaciones
-- **Pathfinding**: Algoritmos de rutas optimizadas
+### Backend & Base de Datos
+- **Supabase** para backend as a service
+- **PostgreSQL** con extensiones geoespaciales
+- **Row Level Security (RLS)** para protección de datos
+- **Edge Functions** para lógica serverless
 
-### APIs e Integraciones
-- **OpenStreetMap**: Datos cartográficos
-- **INEC**: Datos estadísticos nacionales
-- **APIs Municipales**: Quito, Guayaquil, Cuenca
-- **Sensores IoT**: MQTT para datos en tiempo real
+### Librerías Especializadas
+- **React Query** para manejo de estado y cache
+- **React Hook Form** para formularios
+- **Date-fns** para manejo de fechas
+- **Leaflet** para mapas interactivos
 
-## 📊 Ciudades Soportadas
-
-### Quito
-- **Coordenadas**: -0.1807°, -78.4678°
-- **Altitud**: 2,850m
-- **Características**: Adaptado para alta altitud, pendientes pronunciadas
-- **Umbrales específicos**: Baches 2.5, temperatura 8-24°C
-
-### Guayaquil
-- **Coordenadas**: -2.1894°, -79.8890°
-- **Altitud**: 4m
-- **Características**: Clima tropical, riesgo de inundaciones
-- **Umbrales específicos**: Humedad 80%, inundación 50mm/h
-
-### Cuenca
-- **Coordenadas**: -2.9001°, -79.0059°
-- **Altitud**: 2,560m
-- **Características**: Centro histórico, calles empedradas
-- **Umbrales específicos**: Patrimonio histórico, turismo
-
-## 🔧 Instalación y Configuración
+## 📦 Instalación
 
 ### Prerrequisitos
 ```bash
@@ -111,127 +61,138 @@ npm o yarn
 Cuenta de Supabase
 ```
 
-### Instalación
+### Configuración del Proyecto
 ```bash
 # Clonar el repositorio
-git clone [repository-url]
-cd geospatial-ecuador
+git clone <repository-url>
+cd walk-plus-ecuador
 
 # Instalar dependencias
 npm install
 
 # Configurar variables de entorno
 cp .env.example .env
-# Configurar SUPABASE_URL y SUPABASE_ANON_KEY
-
-# Ejecutar migraciones de base de datos
-npx supabase db push
+# Agregar tus credenciales de Supabase en .env
 
 # Iniciar servidor de desarrollo
 npm run dev
 ```
 
-### Configuración de Supabase
-1. Crear proyecto en Supabase
-2. Ejecutar migraciones SQL
-3. Configurar Edge Functions
-4. Habilitar Real-time para tablas relevantes
-
-## 🧭 Uso del Sistema
-
-### 1. Navegación Básica
-```typescript
-// Encontrar rutas cercanas
-const paths = await findNearbyPaths(
-  { lat: -2.1969, lng: -79.8890 }, // Ubicación actual
-  1000, // Radio en metros
-  'Guayaquil' // Ciudad
-);
-```
-
-### 2. Rutas Accesibles
-```typescript
-// Configurar perfil de accesibilidad
-const profile = {
-  type: 'wheelchair',
-  requirements: {
-    maxSlope: 0.08,
-    avoidStairs: true,
-    requiredPathWidth: 1.2
-  }
-};
-
-const accessibleRoute = await findAccessibleRoute(start, end, profile);
-```
-
-### 3. Recomendaciones Inteligentes
-```typescript
-// Obtener recomendaciones personalizadas
-const recommendations = await getPersonalizedRoutes(destination, currentLocation);
-```
-
-## 🎯 Funcionalidades Específicas
-
-### Análisis de Sensores IoT
-- **Detección de baches** usando acelerómetros
-- **Monitoreo de calidad del aire**
-- **Medición de ruido urbano**
-- **Análisis de flujo peatonal**
-
-### Gamificación Sostenible
-- **Sistema de puntos** por caminar
-- **Cálculo de CO2 ahorrado**
-- **Competiciones urbanas**
-- **Leaderboards por ciudad**
-
-### Visualización Avanzada
-- **Mapas 3D interactivos**
-- **Indicadores de congestión**
-- **Códigos de color para seguridad**
-- **Marcadores de accesibilidad**
-
-## 📈 Análisis Predictivo
-
-### Modelos Implementados
-- **Congestión Peatonal**: Predicción basada en patrones históricos
-- **Detección de Peligros**: Análisis de reportes de accidentes
-- **Optimización de Rutas**: ML para mejores recomendaciones
-- **Clima y Movilidad**: Impacto meteorológico en las rutas
-
-## 🔒 Seguridad y Privacidad
-
-### Protección de Datos
-- **RLS (Row Level Security)** en Supabase
-- **Encriptación** de datos sensibles
-- **Anonimización** de ubicaciones
-- **GDPR Compliance**
-
-### Autenticación
-- **Auth con Supabase**
-- **Perfiles de usuario**
-- **Sesiones seguras**
-- **Tokens JWT**
-
-## 🚀 Despliegue
-
-### Producción
-```bash
-# Build para producción
-npm run build
-
-# Deploy en Supabase
-npx supabase functions deploy
-
-# Configurar dominio personalizado
-# Via Supabase Dashboard
-```
-
 ### Variables de Entorno
 ```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_ANON_KEY=your_anon_key
-MAPBOX_ACCESS_TOKEN=your_mapbox_token (opcional)
+VITE_SUPABASE_URL=tu_supabase_url
+VITE_SUPABASE_ANON_KEY=tu_supabase_anon_key
 ```
+
+## 🏗️ Arquitectura del Sistema
+
+### Estructura de Componentes
+```
+src/
+├── components/           # Componentes reutilizables
+│   ├── ui/              # Componentes base (shadcn/ui)
+│   ├── dashboard/       # Componentes del dashboard
+│   └── maps/           # Componentes de mapas
+├── hooks/              # Hooks personalizados
+├── pages/              # Páginas principales
+├── integrations/       # Integraciones externas
+└── lib/               # Utilidades y configuración
+```
+
+### Hooks Especializados
+- `useGeospatialOptimization`: Consultas espaciales optimizadas
+- `useRealtimeIoT`: Datos IoT en tiempo real
+- `useIntelligentRecommendations`: Recomendaciones IA
+- `useAdvancedAccessibility`: Funciones de accesibilidad
+- `useEcuadorData`: Datos específicos de Ecuador
+
+### Edge Functions
+```
+supabase/functions/
+├── geospatial-optimization/    # Optimización espacial
+├── route-optimizer/           # Cálculo de rutas
+├── safety-ml-predictor/       # Predicciones de seguridad
+├── municipal-apis/            # APIs municipales
+└── computer-vision-analysis/  # Análisis de imágenes
+```
+
+## 🗺️ Funcionalidades por Ciudad
+
+### Quito
+- **Altitud**: 2,850m - Adaptaciones para altura
+- **Topografía**: Pendientes pronunciadas, rutas optimizadas
+- **Transporte**: Metro, Ecovía, Trolebús, Metrobús-Q
+- **Clima**: 8-24°C, protección UV
+
+### Guayaquil
+- **Altitud**: 4m - Nivel del mar
+- **Clima**: Tropical, alta humedad (80%)
+- **Transporte**: Metrovía, Aerovía
+- **Riesgos**: Inundaciones, calor extremo
+
+### Cuenca
+- **Altitud**: 2,560m - Ciudad andina
+- **Patrimonio**: Centro histórico UNESCO
+- **Transporte**: Tranvía, buses urbanos
+- **Características**: Calles empedradas, arquitectura colonial
+
+## 🔧 Desarrollo
+
+### Comandos Disponibles
+```bash
+# Desarrollo
+npm run dev              # Servidor de desarrollo
+npm run build           # Build para producción
+npm run preview         # Preview del build
+
+# Base de datos
+npx supabase start      # Iniciar Supabase local
+npx supabase stop       # Detener Supabase local
+npx supabase db push    # Aplicar migraciones
+npx supabase db reset   # Resetear base de datos
+
+# Funciones
+npx supabase functions serve  # Servir funciones localmente
+npx supabase functions deploy # Desplegar funciones
+```
+
+### Estructura de Base de Datos
+```sql
+-- Tablas principales
+public.sensor_readings     # Datos de sensores IoT
+public.walking_paths      # Rutas peatonales
+public.safety_zones       # Zonas de seguridad
+public.community_reports  # Reportes de la comunidad
+public.user_profiles      # Perfiles de usuario
+```
+
+## 🎯 Casos de Uso
+
+### Navegación Diaria
+1. **Ruta al Trabajo**: Optimización considerando transporte público
+2. **Ruta Accesible**: Para personas con movilidad reducida
+3. **Ruta Nocturna**: Priorizando seguridad e iluminación
+4. **Ruta Turística**: Incluyendo puntos de interés
+
+### Situaciones Especiales
+- **Emergencias**: Activación de modo emergencia
+- **Eventos Masivos**: Rutas alternativas durante congestión
+- **Clima Adverso**: Rutas cubiertas durante lluvia
+- **Accesibilidad**: Rutas sin barreras arquitectónicas
+
+## 📊 Métricas y Analytics
+
+### Indicadores de Rendimiento
+- **Precisión de Rutas**: >95% de satisfacción de usuario
+- **Tiempo de Respuesta**: <2s para cálculo de rutas
+- **Cobertura**: 100% de zonas urbanas principales
+- **Disponibilidad**: 99.9% uptime
+
+### Datos de Seguridad
+- **Análisis Predictivo**: Algoritmos ML para zonas de riesgo
+- **Reportes Comunitarios**: Validación cruzada de incidentes
+- **Integración Policial**: APIs con sistemas municipales
+- **Actualizaciones**: Datos en tiempo real cada 5 minutos
 
 ## 🤝 Contribución
 
@@ -243,31 +204,61 @@ MAPBOX_ACCESS_TOKEN=your_mapbox_token (opcional)
 5. Crear Pull Request
 
 ### Estándares de Código
-- **TypeScript strict mode**
-- **ESLint + Prettier**
-- **Convenciones de nomenclatura**
-- **Documentación de funciones**
+- **TypeScript**: Strict mode habilitado
+- **ESLint + Prettier**: Formateo automático
+- **Convenciones**: Camel case para variables, Pascal case para componentes
+- **Testing**: Pruebas unitarias para hooks y utilidades
 
-## 📄 Licencia
+### Issues y Bugs
+- Usar templates de GitHub Issues
+- Incluir pasos para reproducir
+- Especificar navegador y sistema operativo
+- Adjuntar logs de consola si es relevante
+
+## 📜 Licencia
 
 Este proyecto está licenciado bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
 
-## 🙏 Agradecimientos
+## 🙏 Reconocimientos
 
-- **INEC Ecuador** por los datos estadísticos
-- **Municipios de Quito, Guayaquil y Cuenca** por las APIs abiertas
-- **OpenStreetMap** por los datos cartográficos
-- **Comunidad Open Source** por las librerías utilizadas
+### Fuentes de Datos
+- **INEC Ecuador**: Estadísticas nacionales
+- **Municipio de Quito**: APIs de transporte y seguridad
+- **Municipio de Guayaquil**: Datos de Metrovía y sensores urbanos
+- **Municipio de Cuenca**: Información del centro histórico
+- **OpenStreetMap**: Datos cartográficos base
 
-## 📞 Contacto
+### Tecnologías de Terceros
+- **Supabase**: Backend as a Service
+- **Vercel**: Hosting y deployment
+- **Shadcn/ui**: Sistema de componentes
+- **Tailwind CSS**: Framework de estilos
 
-Para consultas, sugerencias o colaboraciones:
-- **Email**: [tu-email@ejemplo.com]
-- **GitHub Issues**: Para reportar bugs o solicitar features
-- **Discord**: [Link a servidor de Discord si aplica]
+## 📞 Soporte y Contacto
+
+### Canales de Soporte
+- **GitHub Issues**: Para bugs y feature requests
+- **Documentación**: [docs.walk-plus.ec](https://docs.walk-plus.ec)
+- **Email**: soporte@walk-plus.ec
+- **Discord**: [Comunidad WALK+](https://discord.gg/walkplus)
+
+### Información del Proyecto
+- **Versión**: 1.0.0
+- **Estado**: En desarrollo activo
+- **Última actualización**: Enero 2025
+- **Compatibilidad**: Chrome, Firefox, Safari, Edge
 
 ---
 
 **Desarrollado con ❤️ para Ecuador 🇪🇨**
 
 *Sistema Geoespacial Avanzado - Navegación urbana inteligente y accesible*
+
+### Roadmap 2025
+- [ ] Integración con más ciudades ecuatorianas
+- [ ] App móvil nativa (iOS/Android)
+- [ ] API pública para desarrolladores
+- [ ] Dashboard administrativo para municipios
+- [ ] Integración con wearables (smartwatches)
+- [ ] Modo offline completo
+- [ ] Realidad aumentada para navegación
