@@ -7,8 +7,49 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "12.2.12 (cd3cf9e)"
+  }
   public: {
     Tables: {
+      alertas_sistema: {
+        Row: {
+          created_at: string | null
+          datos: Json | null
+          id: string
+          leida: boolean | null
+          mensaje: string
+          nivel: string
+          tipo: string
+          titulo: string
+          usuario_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          datos?: Json | null
+          id?: string
+          leida?: boolean | null
+          mensaje: string
+          nivel?: string
+          tipo: string
+          titulo: string
+          usuario_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          datos?: Json | null
+          id?: string
+          leida?: boolean | null
+          mensaje?: string
+          nivel?: string
+          tipo?: string
+          titulo?: string
+          usuario_id?: string | null
+        }
+        Relationships: []
+      }
       alerts: {
         Row: {
           alert_type: string
@@ -44,6 +85,51 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      analytics_metricas: {
+        Row: {
+          created_at: string
+          datos: Json
+          empresa_id: string
+          fecha: string
+          id: string
+          tipo_metrica: string
+          tramite_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          datos: Json
+          empresa_id: string
+          fecha: string
+          id?: string
+          tipo_metrica: string
+          tramite_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          datos?: Json
+          empresa_id?: string
+          fecha?: string
+          id?: string
+          tipo_metrica?: string
+          tramite_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_metricas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analytics_metricas_tramite_id_fkey"
+            columns: ["tramite_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_tramites"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       appointments: {
         Row: {
@@ -102,6 +188,177 @@ export type Database = {
           },
         ]
       }
+      arcsa_reports: {
+        Row: {
+          arcsa_response: string | null
+          created_at: string
+          id: string
+          report_data: Json
+          report_period: string
+          report_type: string
+          submission_status: string | null
+          submitted_at: string | null
+        }
+        Insert: {
+          arcsa_response?: string | null
+          created_at?: string
+          id?: string
+          report_data: Json
+          report_period: string
+          report_type: string
+          submission_status?: string | null
+          submitted_at?: string | null
+        }
+        Update: {
+          arcsa_response?: string | null
+          created_at?: string
+          id?: string
+          report_data?: Json
+          report_period?: string
+          report_type?: string
+          submission_status?: string | null
+          submitted_at?: string | null
+        }
+        Relationships: []
+      }
+      auditoria_nomina: {
+        Row: {
+          accion: string
+          datos_anteriores: Json | null
+          datos_nuevos: Json | null
+          empleado_id: string | null
+          hash_anterior: string | null
+          hash_bloque: string | null
+          id: string
+          timestamp_accion: string | null
+          usuario_id: string | null
+        }
+        Insert: {
+          accion: string
+          datos_anteriores?: Json | null
+          datos_nuevos?: Json | null
+          empleado_id?: string | null
+          hash_anterior?: string | null
+          hash_bloque?: string | null
+          id?: string
+          timestamp_accion?: string | null
+          usuario_id?: string | null
+        }
+        Update: {
+          accion?: string
+          datos_anteriores?: Json | null
+          datos_nuevos?: Json | null
+          empleado_id?: string | null
+          hash_anterior?: string | null
+          hash_bloque?: string | null
+          id?: string
+          timestamp_accion?: string | null
+          usuario_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auditoria_nomina_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      calculos_cache: {
+        Row: {
+          empleado_id: string | null
+          expira_en: string | null
+          fecha_calculo: string | null
+          id: string
+          parametros_hash: string | null
+          resultado: Json | null
+          tipo_calculo: string
+        }
+        Insert: {
+          empleado_id?: string | null
+          expira_en?: string | null
+          fecha_calculo?: string | null
+          id?: string
+          parametros_hash?: string | null
+          resultado?: Json | null
+          tipo_calculo: string
+        }
+        Update: {
+          empleado_id?: string | null
+          expira_en?: string | null
+          fecha_calculo?: string | null
+          id?: string
+          parametros_hash?: string | null
+          resultado?: Json | null
+          tipo_calculo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "calculos_cache_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clientes: {
+        Row: {
+          activo: boolean
+          avatar_url: string | null
+          cedula: string
+          created_at: string
+          email: string | null
+          empresa_id: string
+          estadisticas: Json | null
+          id: string
+          nombre: string
+          preferencias: Json | null
+          tags: string[] | null
+          telefono: string | null
+          updated_at: string
+        }
+        Insert: {
+          activo?: boolean
+          avatar_url?: string | null
+          cedula: string
+          created_at?: string
+          email?: string | null
+          empresa_id: string
+          estadisticas?: Json | null
+          id?: string
+          nombre: string
+          preferencias?: Json | null
+          tags?: string[] | null
+          telefono?: string | null
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          avatar_url?: string | null
+          cedula?: string
+          created_at?: string
+          email?: string | null
+          empresa_id?: string
+          estadisticas?: Json | null
+          id?: string
+          nombre?: string
+          preferencias?: Json | null
+          tags?: string[] | null
+          telefono?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clientes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       community_reports: {
         Row: {
           ai_validation: Json | null
@@ -141,6 +398,545 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      competitions: {
+        Row: {
+          ai_analysis: Json | null
+          competition_type: string
+          created_at: string
+          description: string | null
+          end_date: string
+          entry_fee: number | null
+          id: string
+          location: Json
+          name: string
+          organizer: string | null
+          participants_count: number | null
+          prize_pool: number | null
+          start_date: string
+          status: string
+          updated_at: string
+          wave_conditions: Json | null
+          weather_forecast: Json | null
+          website_url: string | null
+        }
+        Insert: {
+          ai_analysis?: Json | null
+          competition_type: string
+          created_at?: string
+          description?: string | null
+          end_date: string
+          entry_fee?: number | null
+          id?: string
+          location: Json
+          name: string
+          organizer?: string | null
+          participants_count?: number | null
+          prize_pool?: number | null
+          start_date: string
+          status?: string
+          updated_at?: string
+          wave_conditions?: Json | null
+          weather_forecast?: Json | null
+          website_url?: string | null
+        }
+        Update: {
+          ai_analysis?: Json | null
+          competition_type?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string
+          entry_fee?: number | null
+          id?: string
+          location?: Json
+          name?: string
+          organizer?: string | null
+          participants_count?: number | null
+          prize_pool?: number | null
+          start_date?: string
+          status?: string
+          updated_at?: string
+          wave_conditions?: Json | null
+          weather_forecast?: Json | null
+          website_url?: string | null
+        }
+        Relationships: []
+      }
+      controlled_medications: {
+        Row: {
+          arcsa_report_date: string | null
+          arcsa_reported: boolean | null
+          batch_id: string | null
+          created_at: string
+          dispense_date: string
+          doctor_license: string
+          doctor_name: string
+          id: string
+          next_refill_date: string | null
+          patient_id: string
+          patient_name: string
+          pharmacy_user_id: string | null
+          prescription_date: string
+          prescription_number: string
+          product_id: number
+          quantity_dispensed: number
+          quantity_prescribed: number
+          remaining_refills: number | null
+        }
+        Insert: {
+          arcsa_report_date?: string | null
+          arcsa_reported?: boolean | null
+          batch_id?: string | null
+          created_at?: string
+          dispense_date: string
+          doctor_license: string
+          doctor_name: string
+          id?: string
+          next_refill_date?: string | null
+          patient_id: string
+          patient_name: string
+          pharmacy_user_id?: string | null
+          prescription_date: string
+          prescription_number: string
+          product_id: number
+          quantity_dispensed: number
+          quantity_prescribed: number
+          remaining_refills?: number | null
+        }
+        Update: {
+          arcsa_report_date?: string | null
+          arcsa_reported?: boolean | null
+          batch_id?: string | null
+          created_at?: string
+          dispense_date?: string
+          doctor_license?: string
+          doctor_name?: string
+          id?: string
+          next_refill_date?: string | null
+          patient_id?: string
+          patient_name?: string
+          pharmacy_user_id?: string | null
+          prescription_date?: string
+          prescription_number?: string
+          product_id?: number
+          quantity_dispensed?: number
+          quantity_prescribed?: number
+          remaining_refills?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "controlled_medications_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "product_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      electronic_invoices: {
+        Row: {
+          access_key: string
+          created_at: string
+          customer_email: string | null
+          customer_id: string
+          customer_name: string
+          id: string
+          invoice_date: string
+          invoice_number: string
+          pdf_path: string | null
+          sri_authorization_date: string | null
+          sri_response: string | null
+          sri_status: string | null
+          subtotal: number
+          tax_amount: number
+          total_amount: number
+          updated_at: string
+          xml_data: string | null
+        }
+        Insert: {
+          access_key: string
+          created_at?: string
+          customer_email?: string | null
+          customer_id: string
+          customer_name: string
+          id?: string
+          invoice_date: string
+          invoice_number: string
+          pdf_path?: string | null
+          sri_authorization_date?: string | null
+          sri_response?: string | null
+          sri_status?: string | null
+          subtotal: number
+          tax_amount: number
+          total_amount: number
+          updated_at?: string
+          xml_data?: string | null
+        }
+        Update: {
+          access_key?: string
+          created_at?: string
+          customer_email?: string | null
+          customer_id?: string
+          customer_name?: string
+          id?: string
+          invoice_date?: string
+          invoice_number?: string
+          pdf_path?: string | null
+          sri_authorization_date?: string | null
+          sri_response?: string | null
+          sri_status?: string | null
+          subtotal?: number
+          tax_amount?: number
+          total_amount?: number
+          updated_at?: string
+          xml_data?: string | null
+        }
+        Relationships: []
+      }
+      empleados: {
+        Row: {
+          activo: boolean | null
+          cargo: string | null
+          cedula: string
+          created_at: string | null
+          departamento: string | null
+          email: string | null
+          fecha_ingreso: string
+          id: string
+          nombre: string
+          salario_base: number
+          telefono: string | null
+          tipo_contrato: string
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          activo?: boolean | null
+          cargo?: string | null
+          cedula: string
+          created_at?: string | null
+          departamento?: string | null
+          email?: string | null
+          fecha_ingreso: string
+          id?: string
+          nombre: string
+          salario_base: number
+          telefono?: string | null
+          tipo_contrato?: string
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          activo?: boolean | null
+          cargo?: string | null
+          cedula?: string
+          created_at?: string | null
+          departamento?: string | null
+          email?: string | null
+          fecha_ingreso?: string
+          id?: string
+          nombre?: string
+          salario_base?: number
+          telefono?: string | null
+          tipo_contrato?: string
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      empresa_usuarios: {
+        Row: {
+          activo: boolean
+          created_at: string
+          empresa_id: string
+          id: string
+          permisos: Json | null
+          rol: string
+          user_id: string
+        }
+        Insert: {
+          activo?: boolean
+          created_at?: string
+          empresa_id: string
+          id?: string
+          permisos?: Json | null
+          rol?: string
+          user_id: string
+        }
+        Update: {
+          activo?: boolean
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          permisos?: Json | null
+          rol?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empresa_usuarios_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empresas: {
+        Row: {
+          colores_marca: Json | null
+          configuracion: Json | null
+          created_at: string
+          estado: Database["public"]["Enums"]["tenant_status"]
+          fecha_vencimiento: string | null
+          id: string
+          limite_turnos_mes: number | null
+          logo_url: string | null
+          nombre: string
+          plan: Database["public"]["Enums"]["plan_type"]
+          slug: string
+          turnos_utilizados_mes: number | null
+          updated_at: string
+        }
+        Insert: {
+          colores_marca?: Json | null
+          configuracion?: Json | null
+          created_at?: string
+          estado?: Database["public"]["Enums"]["tenant_status"]
+          fecha_vencimiento?: string | null
+          id?: string
+          limite_turnos_mes?: number | null
+          logo_url?: string | null
+          nombre: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          slug: string
+          turnos_utilizados_mes?: number | null
+          updated_at?: string
+        }
+        Update: {
+          colores_marca?: Json | null
+          configuracion?: Json | null
+          created_at?: string
+          estado?: Database["public"]["Enums"]["tenant_status"]
+          fecha_vencimiento?: string | null
+          id?: string
+          limite_turnos_mes?: number | null
+          logo_url?: string | null
+          nombre?: string
+          plan?: Database["public"]["Enums"]["plan_type"]
+          slug?: string
+          turnos_utilizados_mes?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      horarios_config: {
+        Row: {
+          activo: boolean
+          created_at: string
+          cupos_por_intervalo: number
+          dia_semana: number
+          empresa_id: string | null
+          hora_fin: string
+          hora_inicio: string
+          id: string
+          intervalo_minutos: number
+          updated_at: string
+        }
+        Insert: {
+          activo?: boolean
+          created_at?: string
+          cupos_por_intervalo?: number
+          dia_semana: number
+          empresa_id?: string | null
+          hora_fin: string
+          hora_inicio: string
+          id?: string
+          intervalo_minutos?: number
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          created_at?: string
+          cupos_por_intervalo?: number
+          dia_semana?: number
+          empresa_id?: string | null
+          hora_fin?: string
+          hora_inicio?: string
+          id?: string
+          intervalo_minutos?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "horarios_config_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_movements: {
+        Row: {
+          batch_id: string | null
+          created_at: string
+          destination: string | null
+          id: string
+          movement_type: string
+          new_stock: number
+          previous_stock: number
+          product_id: number
+          quantity: number
+          reason: string | null
+          reference_document: string | null
+          source: string | null
+          total_value: number | null
+          unit_cost: number | null
+          user_id: string | null
+        }
+        Insert: {
+          batch_id?: string | null
+          created_at?: string
+          destination?: string | null
+          id?: string
+          movement_type: string
+          new_stock: number
+          previous_stock: number
+          product_id: number
+          quantity: number
+          reason?: string | null
+          reference_document?: string | null
+          source?: string | null
+          total_value?: number | null
+          unit_cost?: number | null
+          user_id?: string | null
+        }
+        Update: {
+          batch_id?: string | null
+          created_at?: string
+          destination?: string | null
+          id?: string
+          movement_type?: string
+          new_stock?: number
+          previous_stock?: number
+          product_id?: number
+          quantity?: number
+          reason?: string | null
+          reference_document?: string | null
+          source?: string | null
+          total_value?: number | null
+          unit_cost?: number | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "product_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoice_items: {
+        Row: {
+          batch_id: string | null
+          created_at: string
+          discount: number | null
+          id: string
+          invoice_id: string | null
+          line_total: number
+          product_id: number
+          product_name: string
+          quantity: number
+          tax_rate: number
+          unit_price: number
+        }
+        Insert: {
+          batch_id?: string | null
+          created_at?: string
+          discount?: number | null
+          id?: string
+          invoice_id?: string | null
+          line_total: number
+          product_id: number
+          product_name: string
+          quantity: number
+          tax_rate: number
+          unit_price: number
+        }
+        Update: {
+          batch_id?: string | null
+          created_at?: string
+          discount?: number | null
+          id?: string
+          invoice_id?: string | null
+          line_total?: number
+          product_id?: number
+          product_name?: string
+          quantity?: number
+          tax_rate?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "product_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "electronic_invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      logs_auditoria: {
+        Row: {
+          action_type: string
+          created_at: string
+          description: string | null
+          id: string
+          ip_address: string | null
+          new_values: Json | null
+          old_values: Json | null
+          record_id: string | null
+          table_name: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action_type: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          ip_address?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          table_name: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action_type?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          ip_address?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          table_name?: string
+          user_agent?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -256,6 +1052,226 @@ export type Database = {
           },
         ]
       }
+      normativas_legales: {
+        Row: {
+          activa: boolean | null
+          contenido: Json | null
+          created_at: string | null
+          descripcion: string | null
+          fecha_publicacion: string | null
+          fecha_vigencia: string | null
+          hash_contenido: string | null
+          id: string
+          tipo: string
+          titulo: string
+          updated_at: string | null
+          url_original: string | null
+        }
+        Insert: {
+          activa?: boolean | null
+          contenido?: Json | null
+          created_at?: string | null
+          descripcion?: string | null
+          fecha_publicacion?: string | null
+          fecha_vigencia?: string | null
+          hash_contenido?: string | null
+          id?: string
+          tipo: string
+          titulo: string
+          updated_at?: string | null
+          url_original?: string | null
+        }
+        Update: {
+          activa?: boolean | null
+          contenido?: Json | null
+          created_at?: string | null
+          descripcion?: string | null
+          fecha_publicacion?: string | null
+          fecha_vigencia?: string | null
+          hash_contenido?: string | null
+          id?: string
+          tipo?: string
+          titulo?: string
+          updated_at?: string | null
+          url_original?: string | null
+        }
+        Relationships: []
+      }
+      notificaciones: {
+        Row: {
+          canal: string
+          cliente_id: string | null
+          contenido: string
+          created_at: string
+          empresa_id: string
+          enviada_en: string | null
+          estado: string
+          id: string
+          metadata: Json | null
+          programada_para: string | null
+          tipo: string
+          turno_id: string | null
+        }
+        Insert: {
+          canal: string
+          cliente_id?: string | null
+          contenido: string
+          created_at?: string
+          empresa_id: string
+          enviada_en?: string | null
+          estado?: string
+          id?: string
+          metadata?: Json | null
+          programada_para?: string | null
+          tipo: string
+          turno_id?: string | null
+        }
+        Update: {
+          canal?: string
+          cliente_id?: string | null
+          contenido?: string
+          created_at?: string
+          empresa_id?: string
+          enviada_en?: string | null
+          estado?: string
+          id?: string
+          metadata?: Json | null
+          programada_para?: string | null
+          tipo?: string
+          turno_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notificaciones_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notificaciones_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notificaciones_turno_id_fkey"
+            columns: ["turno_id"]
+            isOneToOne: false
+            referencedRelation: "turnos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pets: {
+        Row: {
+          age: number | null
+          allergies: string | null
+          breed: string | null
+          created_at: string | null
+          id: string
+          name: string
+          notes: string | null
+          owner_email: string | null
+          owner_name: string
+          owner_phone: string | null
+          pet_code: string
+          species: string
+          updated_at: string | null
+          weight: number | null
+        }
+        Insert: {
+          age?: number | null
+          allergies?: string | null
+          breed?: string | null
+          created_at?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          owner_email?: string | null
+          owner_name: string
+          owner_phone?: string | null
+          pet_code: string
+          species: string
+          updated_at?: string | null
+          weight?: number | null
+        }
+        Update: {
+          age?: number | null
+          allergies?: string | null
+          breed?: string | null
+          created_at?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          owner_email?: string | null
+          owner_name?: string
+          owner_phone?: string | null
+          pet_code?: string
+          species?: string
+          updated_at?: string | null
+          weight?: number | null
+        }
+        Relationships: []
+      }
+      product_batches: {
+        Row: {
+          arcsa_registration: string | null
+          batch_number: string
+          created_at: string
+          expiration_date: string
+          id: string
+          initial_quantity: number
+          is_controlled_medication: boolean | null
+          location: string | null
+          manufacturing_date: string
+          product_id: number
+          purchase_price: number | null
+          quantity: number
+          supplier_name: string
+          temperature_requirement_max: number | null
+          temperature_requirement_min: number | null
+          updated_at: string
+        }
+        Insert: {
+          arcsa_registration?: string | null
+          batch_number: string
+          created_at?: string
+          expiration_date: string
+          id?: string
+          initial_quantity: number
+          is_controlled_medication?: boolean | null
+          location?: string | null
+          manufacturing_date: string
+          product_id: number
+          purchase_price?: number | null
+          quantity?: number
+          supplier_name: string
+          temperature_requirement_max?: number | null
+          temperature_requirement_min?: number | null
+          updated_at?: string
+        }
+        Update: {
+          arcsa_registration?: string | null
+          batch_number?: string
+          created_at?: string
+          expiration_date?: string
+          id?: string
+          initial_quantity?: number
+          is_controlled_medication?: boolean | null
+          location?: string | null
+          manufacturing_date?: string
+          product_id?: number
+          purchase_price?: number | null
+          quantity?: number
+          supplier_name?: string
+          temperature_requirement_max?: number | null
+          temperature_requirement_min?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string | null
@@ -289,6 +1305,102 @@ export type Database = {
           role?: string | null
           specialization?: string | null
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      qr_codes: {
+        Row: {
+          activo: boolean
+          codigo: string
+          configuracion: Json | null
+          created_at: string
+          empresa_id: string
+          estadisticas: Json | null
+          expires_at: string | null
+          id: string
+          tramite_id: string
+          updated_at: string
+        }
+        Insert: {
+          activo?: boolean
+          codigo: string
+          configuracion?: Json | null
+          created_at?: string
+          empresa_id: string
+          estadisticas?: Json | null
+          expires_at?: string | null
+          id?: string
+          tramite_id: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          codigo?: string
+          configuracion?: Json | null
+          created_at?: string
+          empresa_id?: string
+          estadisticas?: Json | null
+          expires_at?: string | null
+          id?: string
+          tramite_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qr_codes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qr_codes_tramite_id_fkey"
+            columns: ["tramite_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_tramites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reglas_calculo: {
+        Row: {
+          activa: boolean | null
+          condiciones: Json | null
+          created_at: string | null
+          descripcion: string | null
+          formula: Json | null
+          id: string
+          nombre: string
+          porcentaje: number | null
+          tipo_empleado: string | null
+          updated_at: string | null
+          valor_fijo: number | null
+        }
+        Insert: {
+          activa?: boolean | null
+          condiciones?: Json | null
+          created_at?: string | null
+          descripcion?: string | null
+          formula?: Json | null
+          id?: string
+          nombre: string
+          porcentaje?: number | null
+          tipo_empleado?: string | null
+          updated_at?: string | null
+          valor_fijo?: number | null
+        }
+        Update: {
+          activa?: boolean | null
+          condiciones?: Json | null
+          created_at?: string | null
+          descripcion?: string | null
+          formula?: Json | null
+          id?: string
+          nombre?: string
+          porcentaje?: number | null
+          tipo_empleado?: string | null
+          updated_at?: string | null
+          valor_fijo?: number | null
         }
         Relationships: []
       }
@@ -334,15 +1446,334 @@ export type Database = {
         }
         Relationships: []
       }
+      surf_forecasts: {
+        Row: {
+          ai_recommendations: string | null
+          created_at: string
+          data_source: string | null
+          forecast_date: string
+          id: string
+          location: Json
+          surf_quality_score: number | null
+          tide_times: Json | null
+          wave_direction: string | null
+          wave_height_max: number | null
+          wave_height_min: number | null
+          wind_direction: string | null
+          wind_speed: number | null
+        }
+        Insert: {
+          ai_recommendations?: string | null
+          created_at?: string
+          data_source?: string | null
+          forecast_date: string
+          id?: string
+          location: Json
+          surf_quality_score?: number | null
+          tide_times?: Json | null
+          wave_direction?: string | null
+          wave_height_max?: number | null
+          wave_height_min?: number | null
+          wind_direction?: string | null
+          wind_speed?: number | null
+        }
+        Update: {
+          ai_recommendations?: string | null
+          created_at?: string
+          data_source?: string | null
+          forecast_date?: string
+          id?: string
+          location?: Json
+          surf_quality_score?: number | null
+          tide_times?: Json | null
+          wave_direction?: string | null
+          wave_height_max?: number | null
+          wave_height_min?: number | null
+          wind_direction?: string | null
+          wind_speed?: number | null
+        }
+        Relationships: []
+      }
+      temperature_readings: {
+        Row: {
+          alert_triggered: boolean | null
+          alert_type: string | null
+          battery_level: number | null
+          device_id: string
+          device_name: string
+          humidity: number | null
+          id: string
+          location: string
+          signal_strength: number | null
+          temperature: number
+          timestamp: string
+        }
+        Insert: {
+          alert_triggered?: boolean | null
+          alert_type?: string | null
+          battery_level?: number | null
+          device_id: string
+          device_name: string
+          humidity?: number | null
+          id?: string
+          location: string
+          signal_strength?: number | null
+          temperature: number
+          timestamp?: string
+        }
+        Update: {
+          alert_triggered?: boolean | null
+          alert_type?: string | null
+          battery_level?: number | null
+          device_id?: string
+          device_name?: string
+          humidity?: number | null
+          id?: string
+          location?: string
+          signal_strength?: number | null
+          temperature?: number
+          timestamp?: string
+        }
+        Relationships: []
+      }
+      tipos_tramites: {
+        Row: {
+          activo: boolean
+          costo: number | null
+          created_at: string
+          descripcion: string | null
+          documentos_requeridos: string[] | null
+          duracion_minutos: number
+          empresa_id: string | null
+          id: string
+          nombre: string
+          updated_at: string
+        }
+        Insert: {
+          activo?: boolean
+          costo?: number | null
+          created_at?: string
+          descripcion?: string | null
+          documentos_requeridos?: string[] | null
+          duracion_minutos?: number
+          empresa_id?: string | null
+          id?: string
+          nombre: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          costo?: number | null
+          created_at?: string
+          descripcion?: string | null
+          documentos_requeridos?: string[] | null
+          duracion_minutos?: number
+          empresa_id?: string | null
+          id?: string
+          nombre?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tipos_tramites_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      turnos: {
+        Row: {
+          cedula: string
+          created_at: string
+          email: string | null
+          empresa_id: string | null
+          estado: string
+          fecha: string
+          horario: string
+          id: string
+          nombre: string
+          numero: number
+          observaciones: string | null
+          telefono: string | null
+          tramite_id: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          cedula: string
+          created_at?: string
+          email?: string | null
+          empresa_id?: string | null
+          estado?: string
+          fecha: string
+          horario: string
+          id?: string
+          nombre: string
+          numero: number
+          observaciones?: string | null
+          telefono?: string | null
+          tramite_id: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          cedula?: string
+          created_at?: string
+          email?: string | null
+          empresa_id?: string | null
+          estado?: string
+          fecha?: string
+          horario?: string
+          id?: string
+          nombre?: string
+          numero?: number
+          observaciones?: string | null
+          telefono?: string | null
+          tramite_id?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_tramite"
+            columns: ["tramite_id"]
+            isOneToOne: false
+            referencedRelation: "tipos_tramites"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "turnos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_locations: {
+        Row: {
+          address: string | null
+          created_at: string
+          id: string
+          is_primary: boolean | null
+          latitude: number
+          longitude: number
+          search_radius_km: number | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          id?: string
+          is_primary?: boolean | null
+          latitude: number
+          longitude: number
+          search_radius_km?: number | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          id?: string
+          is_primary?: boolean | null
+          latitude?: number
+          longitude?: number
+          search_radius_km?: number | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      vet_appointments: {
+        Row: {
+          appointment_date: string
+          appointment_time: string
+          appointment_type: string
+          created_at: string | null
+          id: string
+          notes: string | null
+          owner_email: string | null
+          owner_name: string
+          owner_phone: string | null
+          pet_id: string | null
+          priority: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          appointment_date: string
+          appointment_time: string
+          appointment_type: string
+          created_at?: string | null
+          id?: string
+          notes?: string | null
+          owner_email?: string | null
+          owner_name: string
+          owner_phone?: string | null
+          pet_id?: string | null
+          priority?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          appointment_date?: string
+          appointment_time?: string
+          appointment_type?: string
+          created_at?: string | null
+          id?: string
+          notes?: string | null
+          owner_email?: string | null
+          owner_name?: string
+          owner_phone?: string | null
+          pet_id?: string | null
+          priority?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vet_appointments_pet_id_fkey"
+            columns: ["pet_id"]
+            isOneToOne: false
+            referencedRelation: "pets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_available_stock_fifo: {
+        Args: { p_product_id: number }
+        Returns: {
+          available_quantity: number
+          batch_id: string
+          batch_number: string
+          expiration_date: string
+        }[]
+      }
+      get_user_empresa_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      limpiar_cache_expirado: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      user_has_empresa_access: {
+        Args: { _empresa_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      plan_type: "free" | "basic" | "premium" | "enterprise"
+      tenant_status: "active" | "suspended" | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -350,21 +1781,25 @@ export type Database = {
   }
 }
 
-type DefaultSchema = Database[Extract<keyof Database, "public">]
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    | { schema: keyof Database },
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
@@ -382,14 +1817,16 @@ export type Tables<
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
-    | { schema: keyof Database },
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
@@ -405,14 +1842,16 @@ export type TablesInsert<
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
-    | { schema: keyof Database },
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
@@ -428,14 +1867,16 @@ export type TablesUpdate<
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
-    | { schema: keyof Database },
+    | { schema: keyof DatabaseWithoutInternals },
   EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
@@ -443,20 +1884,25 @@ export type Enums<
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof Database },
+    | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof Database
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      plan_type: ["free", "basic", "premium", "enterprise"],
+      tenant_status: ["active", "suspended", "cancelled"],
+    },
   },
 } as const
