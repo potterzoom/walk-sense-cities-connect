@@ -1,9 +1,6 @@
-
 import { Heart, MapPin, Github, Mail, Users, Zap } from "lucide-react";
-
 export const Footer = () => {
-  return (
-    <footer className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
+  return <footer className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
       <div className="max-w-7xl mx-auto px-4 py-12">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
@@ -84,68 +81,10 @@ export const Footer = () => {
         </div>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-t border-slate-700">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-emerald-400">4+</div>
-            <div className="text-xs text-slate-400">Ciudades</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-emerald-400">100+</div>
-            <div className="text-xs text-slate-400">Sensores IoT</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-emerald-400">24/7</div>
-            <div className="text-xs text-slate-400">Monitoreo</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-emerald-400">∞</div>
-            <div className="text-xs text-slate-400">Posibilidades</div>
-          </div>
-        </div>
+        
 
         {/* Process Steps */}
-        <div className="py-8 border-t border-slate-700">
-          <h4 className="font-semibold text-emerald-400 mb-6 text-center">
-            Proceso de Navegación Inteligente
-          </h4>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <div className="w-8 h-8 bg-emerald-400 text-slate-900 rounded-full flex items-center justify-center font-bold mx-auto mb-2">
-                1
-              </div>
-              <div className="text-sm font-medium">Ubicación</div>
-              <div className="text-xs text-slate-400 mt-1">GPS preciso</div>
-            </div>
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <div className="w-8 h-8 bg-emerald-400 text-slate-900 rounded-full flex items-center justify-center font-bold mx-auto mb-2">
-                2
-              </div>
-              <div className="text-sm font-medium">Análisis</div>
-              <div className="text-xs text-slate-400 mt-1">IA + Sensores</div>
-            </div>
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <div className="w-8 h-8 bg-emerald-400 text-slate-900 rounded-full flex items-center justify-center font-bold mx-auto mb-2">
-                3
-              </div>
-              <div className="text-sm font-medium">Optimización</div>
-              <div className="text-xs text-slate-400 mt-1">Rutas inteligentes</div>
-            </div>
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <div className="w-8 h-8 bg-emerald-400 text-slate-900 rounded-full flex items-center justify-center font-bold mx-auto mb-2">
-                4
-              </div>
-              <div className="text-sm font-medium">Navegación</div>
-              <div className="text-xs text-slate-400 mt-1">Guía paso a paso</div>
-            </div>
-            <div className="text-center p-4 bg-slate-800/50 rounded-lg">
-              <div className="w-8 h-8 bg-emerald-400 text-slate-900 rounded-full flex items-center justify-center font-bold mx-auto mb-2">
-                5
-              </div>
-              <div className="text-sm font-medium">Aprendizaje</div>
-              <div className="text-xs text-slate-400 mt-1">Mejora continua</div>
-            </div>
-          </div>
-        </div>
+        
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-700 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
@@ -162,13 +101,7 @@ export const Footer = () => {
         </div>
 
         {/* Final Ecuador Flag */}
-        <div className="text-center pt-6 border-t border-slate-700 mt-6">
-          <div className="text-2xl mb-2">🇪🇨</div>
-          <p className="text-slate-400 text-sm">
-            <strong>Para Ecuador, por Ecuador</strong> - Navegación urbana del futuro
-          </p>
-        </div>
+        
       </div>
-    </footer>
-  );
+    </footer>;
 };
