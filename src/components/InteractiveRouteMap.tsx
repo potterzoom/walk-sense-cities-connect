@@ -99,7 +99,7 @@ export const InteractiveRouteMap = () => {
   ];
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (isNavigating && selectedRoute) {
       interval = setInterval(() => {
         setNavigationTime(prev => {

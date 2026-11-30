@@ -23,7 +23,7 @@ export const EmergencyMode = () => {
 
   // Timer de conexión
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (isConnected) {
       interval = setInterval(() => {
         setConnectionTimer(prev => prev + 1);
@@ -31,12 +31,12 @@ export const EmergencyMode = () => {
     } else {
       setConnectionTimer(0);
     }
-    return () => clearInterval(interval);
+    return () => { if (interval) clearInterval(interval); };
   }, [isConnected]);
 
   // Timer de emergencia
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval> | undefined;
     if (isEmergencyActive) {
       interval = setInterval(() => {
         setEmergencyTimer(prev => prev + 1);
@@ -44,7 +44,7 @@ export const EmergencyMode = () => {
     } else {
       setEmergencyTimer(0);
     }
-    return () => clearInterval(interval);
+    return () => { if (interval) clearInterval(interval); };
   }, [isEmergencyActive]);
 
   const handleEmergencyAlert = async () => {
