@@ -1,5 +1,5 @@
 
-import { Home, Route, Shield, BookOpen, Activity, Users, User, ChevronLeft, ChevronRight } from "lucide-react";
+import { Home, Route, Shield, Users, ChevronLeft, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -16,14 +16,13 @@ export const Sidebar = ({ activeTab, onTabChange }: SidebarProps) => {
     { id: "dashboard", label: "Inicio", icon: Home },
     { id: "routes", label: "Rutas", icon: Route },
     { id: "safety", label: "Seguridad", icon: Shield },
-    { id: "notes", label: "Notas", icon: BookOpen },
-    { id: "activity", label: "Actividad", icon: Activity },
     { id: "community", label: "Comunidad", icon: Users },
-    { id: "profile", label: "Perfil", icon: User },
   ];
 
   return (
-    <Card className={`${isCollapsed ? 'w-16' : 'w-64'} h-full bg-white/90 backdrop-blur-sm border-r border-emerald-100 flex flex-col transition-all duration-300 relative`}>
+    <>
+      {/* Desktop Sidebar */}
+      <Card className={`${isCollapsed ? 'w-16' : 'w-60'} hidden md:flex h-full bg-white/90 backdrop-blur-sm border-r border-emerald-100 flex-col transition-all duration-300 relative`}>
       {/* Toggle Button */}
       <Button
         onClick={() => setIsCollapsed(!isCollapsed)}
@@ -84,6 +83,34 @@ export const Sidebar = ({ activeTab, onTabChange }: SidebarProps) => {
           {!isCollapsed && <div className="text-xs text-gray-400">v1.0.0</div>}
         </div>
       </div>
-    </Card>
+      </Card>
+
+      {/* Mobile Bottom Navigation */}
+      <nav
+        aria-label="Navegación principal"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-emerald-100 shadow-lg"
+      >
+        <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => onTabChange(tab.id)}
+                className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg text-xs transition-colors ${
+                  isActive
+                    ? "bg-emerald-100 text-emerald-700 font-semibold"
+                    : "text-gray-600 hover:bg-emerald-50"
+                }`}
+              >
+                <Icon className="w-5 h-5 mb-0.5" />
+                <span className="truncate">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 };

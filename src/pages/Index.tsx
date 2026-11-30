@@ -17,6 +17,7 @@ import { GeospatialRoutes } from "@/components/GeospatialRoutes";
 import { UserProfile } from "@/components/UserProfile";
 import { InteractiveRouteMap } from "@/components/InteractiveRouteMap";
 import { Footer } from "@/components/Footer";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -26,21 +27,30 @@ const Index = () => {
       case "dashboard":
         return (
           <div className="space-y-6">
-            <EmergencyMode />
-            <RealtimeAlertsPanel />
             <EnvironmentalStatus />
-            <SmartRoutes />
+            <ActivityPanel />
           </div>
         );
       case "routes":
         return (
-          <div className="space-y-6">
-            <InteractiveRouteMap />
-            <GeospatialRoutes />
-            <AccessibilityFeatures />
-            <PublicTransportIntegration />
-            <SmartRoutes expanded={true} />
-          </div>
+          <Tabs defaultValue="map" className="space-y-4">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="map">Mapa y rutas</TabsTrigger>
+              <TabsTrigger value="transport">Transporte</TabsTrigger>
+              <TabsTrigger value="accessibility">Accesibilidad</TabsTrigger>
+            </TabsList>
+            <TabsContent value="map" className="space-y-6">
+              <InteractiveRouteMap />
+              <SmartRoutes expanded={true} />
+              <GeospatialRoutes />
+            </TabsContent>
+            <TabsContent value="transport" className="space-y-6">
+              <PublicTransportIntegration />
+            </TabsContent>
+            <TabsContent value="accessibility" className="space-y-6">
+              <AccessibilityFeatures />
+            </TabsContent>
+          </Tabs>
         );
       case "safety":
         return (
@@ -50,21 +60,30 @@ const Index = () => {
             <EcuadorSafetyIndicators />
           </div>
         );
-      case "notes":
-        return <FieldNotes />;
-      case "activity":
-        return <ActivityPanel />;
       case "community":
-        return <CommunityReports />;
-      case "profile":
-        return <UserProfile />;
+        return (
+          <Tabs defaultValue="reports" className="space-y-4">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="reports">Reportes</TabsTrigger>
+              <TabsTrigger value="notes">Notas</TabsTrigger>
+              <TabsTrigger value="profile">Perfil</TabsTrigger>
+            </TabsList>
+            <TabsContent value="reports" className="space-y-6">
+              <CommunityReports />
+            </TabsContent>
+            <TabsContent value="notes" className="space-y-6">
+              <FieldNotes />
+            </TabsContent>
+            <TabsContent value="profile" className="space-y-6">
+              <UserProfile />
+            </TabsContent>
+          </Tabs>
+        );
       default:
         return (
           <div className="space-y-6">
-            <EmergencyMode />
-            <RealtimeAlertsPanel />
             <EnvironmentalStatus />
-            <SmartRoutes />
+            <ActivityPanel />
           </div>
         );
     }
@@ -77,17 +96,19 @@ const Index = () => {
         <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
         
         {/* Main Content */}
-        <div className="flex-1 flex flex-col">
-          <TopBar />
+        <div className="flex-1 flex flex-col min-w-0">
+          <TopBar activeTab={activeTab} />
           
-          <main className="flex-1 px-6 py-6">
+          <main className="flex-1 px-4 md:px-6 py-4 md:py-6 pb-24 md:pb-6">
             {renderContent()}
           </main>
         </div>
       </div>
 
       {/* Footer que ocupa todo el ancho */}
-      <Footer />
+      <div className="pb-16 md:pb-0">
+        <Footer />
+      </div>
       
       <PWAInstallPrompt />
     </div>
