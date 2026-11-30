@@ -10,10 +10,49 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
+    PostgrestVersion: "12.2.12"
   }
   public: {
     Tables: {
+      alert_rules: {
+        Row: {
+          active: boolean
+          channels: string[]
+          conditions: Json
+          created_at: string
+          escalation: Json
+          id: string
+          name: string
+          severity: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          channels?: string[]
+          conditions?: Json
+          created_at?: string
+          escalation?: Json
+          id?: string
+          name: string
+          severity: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          channels?: string[]
+          conditions?: Json
+          created_at?: string
+          escalation?: Json
+          id?: string
+          name?: string
+          severity?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       alertas_sistema: {
         Row: {
           created_at: string | null
@@ -218,6 +257,54 @@ export type Database = {
           report_type?: string
           submission_status?: string | null
           submitted_at?: string | null
+        }
+        Relationships: []
+      }
+      audit_log_enhanced: {
+        Row: {
+          action_type: string
+          created_at: string
+          id: string
+          ip_address: unknown
+          metadata: Json | null
+          new_values: Json | null
+          old_values: Json | null
+          record_id: string | null
+          risk_score: number | null
+          session_id: string | null
+          table_name: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action_type: string
+          created_at?: string
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          risk_score?: number | null
+          session_id?: string | null
+          table_name: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action_type?: string
+          created_at?: string
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          new_values?: Json | null
+          old_values?: Json | null
+          record_id?: string | null
+          risk_score?: number | null
+          session_id?: string | null
+          table_name?: string
+          user_agent?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -535,6 +622,101 @@ export type Database = {
           },
         ]
       }
+      doctor_availability: {
+        Row: {
+          appointment_duration_minutes: number | null
+          created_at: string | null
+          day_of_week: number | null
+          doctor_id: string | null
+          end_time: string
+          id: string
+          is_available: boolean | null
+          start_time: string
+          updated_at: string | null
+        }
+        Insert: {
+          appointment_duration_minutes?: number | null
+          created_at?: string | null
+          day_of_week?: number | null
+          doctor_id?: string | null
+          end_time: string
+          id?: string
+          is_available?: boolean | null
+          start_time: string
+          updated_at?: string | null
+        }
+        Update: {
+          appointment_duration_minutes?: number | null
+          created_at?: string | null
+          day_of_week?: number | null
+          doctor_id?: string | null
+          end_time?: string
+          id?: string
+          is_available?: boolean | null
+          start_time?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "doctor_availability_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "doctors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      doctors: {
+        Row: {
+          bio: string | null
+          created_at: string | null
+          email: string
+          hospital_affiliation: string | null
+          id: string
+          medical_license: string
+          name: string
+          phone: string | null
+          profile_image_url: string | null
+          specialty: string
+          status: string | null
+          updated_at: string | null
+          user_id: string | null
+          years_experience: number | null
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string | null
+          email: string
+          hospital_affiliation?: string | null
+          id?: string
+          medical_license: string
+          name: string
+          phone?: string | null
+          profile_image_url?: string | null
+          specialty: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_experience?: number | null
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string | null
+          email?: string
+          hospital_affiliation?: string | null
+          id?: string
+          medical_license?: string
+          name?: string
+          phone?: string | null
+          profile_image_url?: string | null
+          specialty?: string
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          years_experience?: number | null
+        }
+        Relationships: []
+      }
       electronic_invoices: {
         Row: {
           access_key: string
@@ -779,6 +961,82 @@ export type Database = {
           },
         ]
       }
+      interconsultations: {
+        Row: {
+          clinical_data: Json | null
+          created_at: string | null
+          due_date: string | null
+          id: string
+          patient_id: string | null
+          reason: string
+          requested_at: string | null
+          requesting_doctor_id: string | null
+          responded_at: string | null
+          response_text: string | null
+          status: string | null
+          target_doctor_id: string | null
+          title: string
+          updated_at: string | null
+          urgency: string | null
+        }
+        Insert: {
+          clinical_data?: Json | null
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          patient_id?: string | null
+          reason: string
+          requested_at?: string | null
+          requesting_doctor_id?: string | null
+          responded_at?: string | null
+          response_text?: string | null
+          status?: string | null
+          target_doctor_id?: string | null
+          title: string
+          updated_at?: string | null
+          urgency?: string | null
+        }
+        Update: {
+          clinical_data?: Json | null
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          patient_id?: string | null
+          reason?: string
+          requested_at?: string | null
+          requesting_doctor_id?: string | null
+          responded_at?: string | null
+          response_text?: string | null
+          status?: string | null
+          target_doctor_id?: string | null
+          title?: string
+          updated_at?: string | null
+          urgency?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "interconsultations_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "interconsultations_requesting_doctor_id_fkey"
+            columns: ["requesting_doctor_id"]
+            isOneToOne: false
+            referencedRelation: "doctors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "interconsultations_target_doctor_id_fkey"
+            columns: ["target_doctor_id"]
+            isOneToOne: false
+            referencedRelation: "doctors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory_movements: {
         Row: {
           batch_id: string | null
@@ -940,6 +1198,69 @@ export type Database = {
         }
         Relationships: []
       }
+      medical_documents: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          document_type: string
+          file_size_bytes: number | null
+          file_type: string
+          file_url: string
+          id: string
+          is_private: boolean | null
+          patient_id: string | null
+          specialty_access: string[] | null
+          title: string
+          updated_at: string | null
+          uploaded_by_doctor_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          document_type: string
+          file_size_bytes?: number | null
+          file_type: string
+          file_url: string
+          id?: string
+          is_private?: boolean | null
+          patient_id?: string | null
+          specialty_access?: string[] | null
+          title: string
+          updated_at?: string | null
+          uploaded_by_doctor_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          document_type?: string
+          file_size_bytes?: number | null
+          file_type?: string
+          file_url?: string
+          id?: string
+          is_private?: boolean | null
+          patient_id?: string | null
+          specialty_access?: string[] | null
+          title?: string
+          updated_at?: string | null
+          uploaded_by_doctor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_documents_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_documents_uploaded_by_doctor_id_fkey"
+            columns: ["uploaded_by_doctor_id"]
+            isOneToOne: false
+            referencedRelation: "doctors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       medical_records: {
         Row: {
           attachments: Json | null
@@ -1048,6 +1369,53 @@ export type Database = {
             columns: ["record_id"]
             isOneToOne: false
             referencedRelation: "medical_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      message_templates: {
+        Row: {
+          category: string
+          content: string
+          created_at: string | null
+          doctor_id: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          updated_at: string | null
+          usage_count: number | null
+          variables: string[] | null
+        }
+        Insert: {
+          category: string
+          content: string
+          created_at?: string | null
+          doctor_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          updated_at?: string | null
+          usage_count?: number | null
+          variables?: string[] | null
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string | null
+          doctor_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          updated_at?: string | null
+          usage_count?: number | null
+          variables?: string[] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_templates_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "doctors"
             referencedColumns: ["id"]
           },
         ]
@@ -1163,6 +1531,105 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      notifications: {
+        Row: {
+          created_at: string | null
+          data: Json | null
+          id: string
+          is_read: boolean | null
+          message: string
+          read_at: string | null
+          recipient_id: string
+          sender_id: string | null
+          sent_via_email: boolean | null
+          sent_via_whatsapp: boolean | null
+          title: string
+          type: string
+        }
+        Insert: {
+          created_at?: string | null
+          data?: Json | null
+          id?: string
+          is_read?: boolean | null
+          message: string
+          read_at?: string | null
+          recipient_id: string
+          sender_id?: string | null
+          sent_via_email?: boolean | null
+          sent_via_whatsapp?: boolean | null
+          title: string
+          type: string
+        }
+        Update: {
+          created_at?: string | null
+          data?: Json | null
+          id?: string
+          is_read?: boolean | null
+          message?: string
+          read_at?: string | null
+          recipient_id?: string
+          sender_id?: string | null
+          sent_via_email?: boolean | null
+          sent_via_whatsapp?: boolean | null
+          title?: string
+          type?: string
+        }
+        Relationships: []
+      }
+      patients: {
+        Row: {
+          address: string | null
+          allergies: string[] | null
+          birth_date: string
+          chronic_conditions: string[] | null
+          created_at: string | null
+          email: string | null
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          gender: string | null
+          id: string
+          insurance_info: Json | null
+          name: string
+          patient_code: string
+          phone: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          address?: string | null
+          allergies?: string[] | null
+          birth_date: string
+          chronic_conditions?: string[] | null
+          created_at?: string | null
+          email?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          gender?: string | null
+          id?: string
+          insurance_info?: Json | null
+          name: string
+          patient_code: string
+          phone?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string | null
+          allergies?: string[] | null
+          birth_date?: string
+          chronic_conditions?: string[] | null
+          created_at?: string | null
+          email?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          gender?: string | null
+          id?: string
+          insurance_info?: Json | null
+          name?: string
+          patient_code?: string
+          phone?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
       }
       pets: {
         Row: {
@@ -1446,6 +1913,59 @@ export type Database = {
         }
         Relationships: []
       }
+      smart_alerts: {
+        Row: {
+          acknowledged: boolean
+          acknowledged_at: string | null
+          created_at: string
+          data: Json
+          escalated: boolean
+          escalated_at: string | null
+          id: string
+          message: string
+          notes: string | null
+          rule_id: string
+          severity: string
+          title: string
+        }
+        Insert: {
+          acknowledged?: boolean
+          acknowledged_at?: string | null
+          created_at?: string
+          data?: Json
+          escalated?: boolean
+          escalated_at?: string | null
+          id?: string
+          message: string
+          notes?: string | null
+          rule_id: string
+          severity: string
+          title: string
+        }
+        Update: {
+          acknowledged?: boolean
+          acknowledged_at?: string | null
+          created_at?: string
+          data?: Json
+          escalated?: boolean
+          escalated_at?: string | null
+          id?: string
+          message?: string
+          notes?: string | null
+          rule_id?: string
+          severity?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "smart_alerts_rule_id_fkey"
+            columns: ["rule_id"]
+            isOneToOne: false
+            referencedRelation: "alert_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       surf_forecasts: {
         Row: {
           ai_recommendations: string | null
@@ -1491,6 +2011,48 @@ export type Database = {
           wave_height_min?: number | null
           wind_direction?: string | null
           wind_speed?: number | null
+        }
+        Relationships: []
+      }
+      sync_conflicts: {
+        Row: {
+          conflict_type: string
+          created_at: string
+          id: string
+          local_data: Json
+          record_id: string
+          resolution_status: string
+          resolved_at: string | null
+          resolved_by: string | null
+          server_data: Json
+          table_name: string
+          user_id: string | null
+        }
+        Insert: {
+          conflict_type: string
+          created_at?: string
+          id?: string
+          local_data: Json
+          record_id: string
+          resolution_status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          server_data: Json
+          table_name: string
+          user_id?: string | null
+        }
+        Update: {
+          conflict_type?: string
+          created_at?: string
+          id?: string
+          local_data?: Json
+          record_id?: string
+          resolution_status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+          server_data?: Json
+          table_name?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -1652,6 +2214,39 @@ export type Database = {
           },
         ]
       }
+      user_alert_preferences: {
+        Row: {
+          created_at: string
+          email_frequency: string
+          id: string
+          notification_channels: string[]
+          quiet_hours: Json | null
+          severity_filter: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email_frequency?: string
+          id?: string
+          notification_channels?: string[]
+          quiet_hours?: Json | null
+          severity_filter?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email_frequency?: string
+          id?: string
+          notification_channels?: string[]
+          quiet_hours?: Json | null
+          severity_filter?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_locations: {
         Row: {
           address: string | null
@@ -1749,6 +2344,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cleanup_old_alerts: { Args: never; Returns: undefined }
       get_available_stock_fifo: {
         Args: { p_product_id: number }
         Returns: {
@@ -1758,14 +2354,8 @@ export type Database = {
           expiration_date: string
         }[]
       }
-      get_user_empresa_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
-      limpiar_cache_expirado: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
+      get_user_empresa_id: { Args: never; Returns: string }
+      limpiar_cache_expirado: { Args: never; Returns: undefined }
       user_has_empresa_access: {
         Args: { _empresa_id: string }
         Returns: boolean
@@ -1789,12 +2379,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1818,11 +2408,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1843,11 +2433,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1868,11 +2458,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1885,11 +2475,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
