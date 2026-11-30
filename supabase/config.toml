@@ -1,1 +1,4 @@
 project_id = "cdrjgekeudrqkqraahdf"
+
+[functions.recommend-route]
+verify_jwt = false

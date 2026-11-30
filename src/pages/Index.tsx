@@ -16,6 +16,7 @@ import { RealtimeAlertsPanel } from "@/components/RealtimeAlertsPanel";
 import { GeospatialRoutes } from "@/components/GeospatialRoutes";
 import { UserProfile } from "@/components/UserProfile";
 import { InteractiveRouteMap } from "@/components/InteractiveRouteMap";
+import { AIRouteRecommender } from "@/components/AIRouteRecommender";
 import { Footer } from "@/components/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -40,6 +41,7 @@ const Index = () => {
               <TabsTrigger value="accessibility">Accesibilidad</TabsTrigger>
             </TabsList>
             <TabsContent value="map" className="space-y-6">
+              <AIRouteRecommender />
               <InteractiveRouteMap />
               <SmartRoutes expanded={true} />
               <GeospatialRoutes />
